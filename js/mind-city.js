@@ -1070,7 +1070,11 @@
 		if(!currentCamera)currentCamera=overviewCamera();
 		const viewport=scene==='travel'?airportViewport():{x:0,y:0,w:width,h:height};
 		gl.viewport(Math.round(viewport.x*canvas.width/width),Math.round(viewport.y*canvas.height/height),Math.round(viewport.w*canvas.width/width),Math.round(viewport.h*canvas.height/height));
-		matrix=mm(perspective(currentCamera.fov,viewport.w/viewport.h,.12,240),lookAt(currentCamera.eye,currentCamera.focus));
+		// Portrait overview framing pulls the camera much farther back than a wide display.
+		// Keep the entire city (and room geometry during transitions) within the view volume.
+		const cameraDistance=Math.hypot(...vectorSub(currentCamera.eye,currentCamera.focus));
+		const farPlane=Math.max(240,cameraDistance+120);
+		matrix=mm(perspective(currentCamera.fov,viewport.w/viewport.h,.12,farPlane),lookAt(currentCamera.eye,currentCamera.focus));
 		gl.useProgram(program);
 		gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
 		gl.uniformMatrix4fv(matrixLoc,false,matrix);
