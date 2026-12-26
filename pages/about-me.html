@@ -20,9 +20,14 @@
 		/>
 		<link rel="stylesheet" href="../css/home.css" />
 		<link rel="stylesheet" href="../css/about.css" />
+		<link rel="stylesheet" href="../css/about-experience.css?v=20261225-32" />
+		<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800;900&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet" />
+		<link rel="stylesheet" href="../css/about-world.css?v=20261225-32" />
+		<link rel="stylesheet" href="../css/mind-city.css?v=20261225-36" />
 		<script src="../js/analytics.js" defer></script>
+		<noscript><style>.about-page .reveal { opacity: 1; transform: none; }</style></noscript>
 	</head>
-	<body class="about-page">
+	<body class="about-page world-page">
 		<!-- ══ Navigation ══ -->
 		<header class="site-nav" id="site-nav">
 			<div class="nav-inner">
@@ -50,52 +55,60 @@
 			</div>
 		</header>
 
-		<!-- ══ Hero ══ -->
-		<section class="ab-hero">
-			<div class="container ab-hero-inner">
-				<div class="ab-hero-text">
-					<p class="ab-eyebrow reveal in-view">About</p>
-					<h1 class="reveal in-view">
-						Maps, airports, and <em>far too many questions</em>
-					</h1>
-					<p class="ab-hero-lead reveal in-view reveal-d1">
-						The rest of this site is the academic version of me. Here is my personal story: 
-						where I grew up, how I found geography and planning,
-						the places I've walked, and the systems I can't stop watching.
-					</p>
+
+		<main class="world-main">
+			<section class="world-run" id="story" aria-label="Little Zhanchao's journey">
+				<div class="world-stage">
+					<div class="world-backdrop" aria-hidden="true"></div>
+					<canvas id="little-world" role="img" aria-label="An original 3D miniature world with Qingdao's coast, the campus of Binghamton, Philadelphia and the little traveler."></canvas>
+					<div class="world-fallback" aria-hidden="true"><img src="../assets/about/three-cities-ai.png" alt="" /></div>
+					<div class="world-labels">
+						<span class="world-map-tag" data-world-label="qingdao"><i></i> Qingdao</span>
+						<span class="world-map-tag" data-world-label="binghamton"><i></i> Binghamton</span>
+						<span class="world-map-tag" data-world-label="philadelphia"><i></i> Philadelphia</span>
+						<span class="world-map-tag world-avatar-tag" data-world-label="traveler"><i></i> Little Zhanchao</span>
+						<span class="world-map-tag world-npc-tag" data-world-label="mark">Mark Reisinger</span>
+						<span class="world-map-tag world-npc-tag" data-world-label="frank">Frank Evangelisti</span>
+					</div>
+					<div class="world-hud">
+						<div class="world-hud-place"><span>Journey</span><strong id="world-current-place">The little world</strong></div>
+						<div class="world-hud-progress" aria-hidden="true"><div id="world-progress"></div></div>
+						<button class="world-pause" type="button" id="world-pause" aria-pressed="false" aria-label="Pause ambient animation">Pause motion</button>
+					</div>
 				</div>
-				<p class="ab-atlas-note" aria-hidden="true">A few places that<br/>became part of me.<svg viewBox="0 0 110 65"><path d="M8 5 Q88 0 83 53 m-9 -9 9 10 10 -9"/></svg></p>
-			</div>
-			<figure class="ab-landscape">
-				<img src="../assets/about/three-cities-ai.png" width="2172" height="724" alt="An imagined continuous landscape: Qingdao’s mountainous coast flows into Binghamton’s river confluence and bridges, then the Schuylkill and Philadelphia skyline." />
-				<figcaption class="container ab-hero-route" aria-label="Qingdao to Binghamton to Philadelphia">
-					<span><small>01 / Coast</small>Qingdao</span><b aria-hidden="true">→</b>
-					<span><small>02 / Confluence</small>Binghamton</span><b aria-hidden="true">→</b>
-					<span><small>03 / Riverfront</small>Philadelphia</span>
-				</figcaption>
-				<div class="container ab-atlas-footer" aria-hidden="true"><span>A personal geography</span><span>Connected by memory · not to scale</span></div>
-			</figure>
-		</section>
-
-		<main>
-			<!-- ══════════ 01 · A Little About Me ══════════ -->
-			<section class="ab-section" id="story">
-				<div class="container">
-					<p class="ab-label reveal"><span>01</span> A little about me</p>
-					<h2 class="ab-title reveal">
-						There was never one dramatic <em>turning point</em>
-					</h2>
-
-					<div class="ab-essay-grid">
-						<div class="ab-essay reveal">
-							<p>
+				<div class="world-steps">
+					<section class="world-beat world-intro" data-scene="0">
+						<div class="world-intro-content">
+							<h1>Little Zhanchao,<br>big world.</h1>
+							<div class="world-intro-description">
+							<p class="world-tagline">Maps, airports, and far too many questions.</p>
+							<p class="world-intro-copy">The rest of this site is the academic version of me. Here is my personal story: where I grew up, how I found geography and planning, the places I've walked, and the systems I can't stop watching.</p>
+							<div class="world-intro-actions"><a href="#journey-chapter-0" class="world-action">Begin the journey <span aria-hidden="true">↓</span></a><a href="#mind-city" class="world-skip">Enter Mind City</a></div>
+							</div>
+						</div>
+						<div class="world-intro-end" aria-hidden="true"><span class="world-scroll-mark"></span> Scroll to travel</div>
+					</section>
+<article class="world-beat world-chapter" data-scene="1" data-city="Qingdao" data-era="Home, Shandong" id="journey-chapter-0">
+<div class="world-dialog">
+								<p class="world-place">Qingdao · Home, Shandong</p>
+								<h2>The coast was my starting point.</h2>
+								<div class="world-copy">
+<p>
 								I grew up in <strong>Qingdao, Shandong</strong>, a coastal city
 								in eastern China, where I lived through high school before
 								coming to the United States for college in 2020. COVID delayed
 								that journey by a year, and when I finally arrived, I was not
 								entirely sure where it would lead.
 							</p>
-							<p>
+								</div>
+							</div>
+</article>
+<article class="world-beat world-chapter" data-scene="2" data-city="Qingdao" data-era="Early curiosity" id="journey-chapter-1">
+<div class="world-dialog">
+								<p class="world-place">Qingdao · Early curiosity</p>
+								<h2>A small love of maps.</h2>
+								<div class="world-copy">
+<p>
 								Geography had planted a small seed much earlier. As a child I
 								loved maps and could finish geography puzzles surprisingly
 								quickly. But I did not arrive at college planning to become a
@@ -104,14 +117,38 @@
 								language, and generally not knowing what I wanted to do yet,
 								that path never quite took off.
 							</p>
-							<p>
+								</div>
+							</div>
+</article>
+<article class="world-beat world-chapter" data-scene="3" data-city="Binghamton" data-era="Geography" id="journey-chapter-2">
+<div class="world-dialog">
+								<p class="world-place">Binghamton · Geography</p>
+								<h2>The world opened up.</h2>
+								<div class="world-copy">
+<p>
 								Then I met <strong>Dr. Mark Reisinger</strong>. His World
 								Regional Geography course (GEOG 151) seemed to travel everywhere. 
 								Through his stories, sense of humor, maps, and accounts of different
 								cultures, geography became a way of seeing the world.
 							</p>
-							<p class="ab-beat">Planning came even more accidentally.</p>
-							<p>
+								</div>
+								<div class="world-encounter">
+								<p class="world-encounter-kind">The geographer</p>
+								<p class="world-encounter-name">Dr. Mark Reisinger</p>
+								<p>
+									A wonderfully kind geography professor at Binghamton
+									University, since retired. His World Regional Geography class
+									changed the questions I wanted to ask.
+								</p>
+							</div>
+							</div>
+</article>
+<article class="world-beat world-chapter" data-scene="4" data-city="Binghamton" data-era="Planning" id="journey-chapter-3">
+<div class="world-dialog">
+								<p class="world-place">Binghamton · Planning</p>
+								<h2>Cities became a question of rules.</h2>
+								<div class="world-copy">
+<p class="ab-beat">Planning came even more accidentally.</p><p>
 								I took a planning course taught by
 								<strong>Frank Evangelisti</strong>, then Planning Director of
 								Broome County, NY. I became fascinated by something different:
@@ -120,63 +157,97 @@
 								about places, planning made me curious about the systems behind
 								them.
 							</p>
-							<p>
-								A few interesting classes, generous teachers, unexpected
-								questions, and quite a bit of wandering eventually brought me
-								here.
-							</p>
-						</div>
-
-						<aside class="ab-margin">
-							<div class="ab-note reveal reveal-d1">
-								<p class="ab-note-kicker">The geographer</p>
-								<p class="ab-note-name">Dr. Mark Reisinger</p>
-								<p>
-									A wonderfully kind geography professor at Binghamton
-									University, since retired. His World Regional Geography class
-									changed the questions I wanted to ask.
-								</p>
-							</div>
-							<div class="ab-note reveal reveal-d2">
-								<p class="ab-note-kicker">The planner</p>
-								<p class="ab-note-name">Frank Evangelisti</p>
+								</div>
+								<div class="world-encounter">
+								<p class="world-encounter-kind">The planner</p>
+								<p class="world-encounter-name">Frank Evangelisti</p>
 								<p>
 									Then Planning Director of Broome County. Taught the course
 									that turned "why is this place like this?" into "who decided,
 									and under what rules and tools?"
 								</p>
 							</div>
-						</aside>
-					</div>
-
-					<div class="ab-oneword reveal">
-						<p class="ab-oneword-q">
-							If I had to describe myself without using <em>student</em>,
-							<em>planner</em>, or <em>researcher</em>, I would probably choose
-							one word:
-						</p>
-						<p class="ab-oneword-a">Thinker.</p>
-						<p class="ab-oneword-tail">
-							I like figuring out how things work. I also tend to ask far too
-							many questions along the way.
-						</p>
-					</div>
-				</div>
-
-				<!-- the geography puzzle, one piece still out -->
-				<div class="ab-art ab-art-puzzle" aria-hidden="true">
-					<img src="../assets/about/puzzle-map.svg" alt="" loading="lazy" />
+							</div>
+</article>
+<article class="world-beat world-chapter" data-scene="5" data-city="Philadelphia" data-era="Today" id="journey-chapter-4">
+<div class="world-dialog">
+								<p class="world-place">Philadelphia · Today</p>
+								<h2>A journey, still in progress.</h2>
+								<div class="world-copy">
+<p>
+								A few interesting classes, generous teachers, unexpected
+								questions, and quite a bit of wandering eventually brought me
+								here.
+							</p>
+								</div>
+							</div>
+</article>
+					<section class="world-beat world-end" id="world-hub" data-scene="6">
+						<div class="world-dialog">
+							<p class="world-place">A journey, still in progress</p>
+							<h2>Thinker.</h2>
+							<div class="world-copy"><p>If I had to describe myself without using <em>student</em>, <em>planner</em>, or <em>researcher</em>, I would probably choose one word.</p><p>I like figuring out how things work. I also tend to ask far too many questions along the way.</p></div>
+							<a href="#mind-city" class="world-action">Enter Zhanchao Mind City <span aria-hidden="true">↓</span></a>
+						</div>
+					</section>
 				</div>
 			</section>
 
+			<section class="mind-city" id="mind-city" aria-label="Zhanchao Mind City">
+				<div class="mind-stage">
+					<canvas id="mind-canvas" aria-label="Interactive 3D city with nine explorable buildings"></canvas>
+					<div class="mind-sky" aria-hidden="true"></div>
+					<div class="mind-market" aria-hidden="true"></div>
+					<div class="mind-heading">
+						<div>
+							<h2>Zhanchao<br>Mind City<span>.</span></h2>
+							<p>A city built from curiosity.</p>
+						</div>
+						<a class="mind-return-story" href="#story">↑ Return to the journey</a>
+					</div>
+					<div class="mind-landmarks" aria-label="Explore a building">
+						<a href="#places" class="mind-pin" data-mind-target="places"><i></i><span>World Atlas</span><b>↗</b></a>
+						<a href="#rules" class="mind-pin" data-mind-target="rules"><i></i><span>City Hall &amp; Court</span><b>↗</b></a>
+						<a href="#institute" class="mind-pin" data-mind-target="institute"><i></i><span>Urban Studies Institute</span><b>↗</b></a>
+						<a href="#bookshelf" class="mind-pin" data-mind-target="bookshelf"><i></i><span>Grand Library</span><b>↗</b></a>
+						<a href="#screen" class="mind-pin" data-mind-target="screen"><i></i><span>Cinema</span><b>↗</b></a>
+						<a href="#stadium" class="mind-pin" data-mind-target="stadium"><i></i><span>Stadium</span><b>↗</b></a>
+						<a href="#travel" class="mind-pin" data-mind-target="travel"><i></i><span>International Airport</span><b>↗</b></a>
+						<a href="#systems" class="mind-pin" data-mind-target="systems"><i></i><span>Central Station</span><b>↗</b></a>
+						<a href="#else" class="mind-pin" data-mind-target="else"><i></i><span>Theater</span><b>↗</b></a>
+					</div>
+					<div class="mind-instructions">
+						<div class="mind-instruction"><span class="mind-dot"></span> Select a building to explore</div>
+						<details class="mind-directory">
+							<summary>City directory <span aria-hidden="true">＋</span></summary>
+							<nav aria-label="City directory">
+								<a href="#places" data-mind-target="places">World Atlas</a>
+								<a href="#rules" data-mind-target="rules">City Hall &amp; Court</a>
+								<a href="#institute" data-mind-target="institute">Urban Studies Institute</a>
+								<a href="#bookshelf" data-mind-target="bookshelf">Grand Library</a>
+								<a href="#screen" data-mind-target="screen">Cinema</a>
+								<a href="#stadium" data-mind-target="stadium">Stadium</a>
+								<a href="#travel" data-mind-target="travel">International Airport</a>
+								<a href="#systems" data-mind-target="systems">Central Station</a>
+								<a href="#else" data-mind-target="else">Theater</a>
+							</nav>
+						</details>
+					</div>
+					<div class="mind-toast" role="status" aria-live="polite">Please select the place you want to explore.</div>
+					<div class="mind-veil" aria-hidden="true"></div>
+					<div class="mind-room-nav" aria-label="Inside a building">
+						<button type="button" class="mind-exit">← Return to Mind City</button>
+						<p class="mind-room-location"><span>Zhanchao Mind City</span><strong id="mind-room-name"></strong></p>
+					</div>
+					<div class="mind-interior-caption" aria-hidden="true"><span>YOU ARE HERE</span><strong id="mind-interior-name"></strong></div>
+				</div>
+				<div class="mind-rooms">
 			<!-- ══════════ 02 · A World Beyond the Map ══════════ -->
-			<section class="ab-section ab-section-warm ab-section-horizon" id="travel">
+			<section class="ab-section ab-section-warm ab-section-horizon" id="travel" data-mind-room>
 				<div class="container">
-					<p class="ab-label reveal"><span>02</span> A world beyond the map</p>
-					<h2 class="ab-title reveal">
-						There is something liberating about arriving somewhere
-						<em>unfamiliar</em>
-					</h2>
+					<a class="world-back" href="#mind-city">← Return to Mind City</a>
+					<div class="world-room-head"><h2 class="ab-title reveal">The terminal.</h2><p class="world-room-lead reveal">There is something liberating about arriving somewhere
+						<em>unfamiliar</em></p></div>
 
 					<div class="ab-two-col">
 						<div class="ab-essay reveal">
@@ -242,12 +313,10 @@
 			</section>
 
 			<!-- ══════════ 03 · The globe ══════════ -->
-			<section class="ab-section ab-globe-section" id="places">
+			<section class="ab-section ab-globe-section" id="places" data-mind-room>
 				<div class="container">
-					<p class="ab-label reveal"><span>03</span> Places I've explored</p>
-					<h2 class="ab-title reveal">
-						Spin it. Everywhere lit up is somewhere I've <em>actually been</em>
-					</h2>
+					<a class="world-back" href="#mind-city">← Return to Mind City</a>
+					<div class="world-room-head"><h2 class="ab-title reveal">A world beyond the map.</h2><p class="world-room-lead reveal">Spin it. Everywhere lit up is somewhere I've <em>actually been</em></p></div>
 
 					<div class="gl-wrap reveal">
 						<figure class="gl-figure">
@@ -302,15 +371,11 @@
 			</section>
 
 			<!-- ══════════ 04 · Rules and rabbit holes ══════════ -->
-			<section class="ab-section ab-section-warm" id="rules">
+			<section class="ab-section ab-section-warm" id="rules" data-mind-room>
 				<div class="container">
-					<p class="ab-label reveal">
-						<span>04</span> Rules, procedures &amp; other rabbit holes
-					</p>
-					<h2 class="ab-title reveal">
-						Some people follow politics to find out who wins. I want to know
-						<em>what happens between the rules</em>
-					</h2>
+					<a class="world-back" href="#mind-city">← Return to Mind City</a>
+					<div class="world-room-head"><h2 class="ab-title reveal">Between the rules.</h2><p class="world-room-lead reveal">Some people follow politics to find out who wins. I want to know
+						<em>what happens between the rules</em></p></div>
 
 					<p class="ab-lede reveal">
 						One question is never one question. It arrives with a procedure
@@ -352,27 +417,21 @@
 						</li>
 					</ol>
 
-					<div class="ab-chain-grid">
-						<div class="ab-chain reveal">
-							<p class="ab-chain-from">A Senate cloture vote</p>
-							<span class="ab-chain-link" aria-hidden="true"></span>
-							<p class="ab-chain-to">becomes a question about institutional design.</p>
-						</div>
-						<div class="ab-chain reveal reveal-d1">
-							<p class="ab-chain-from">A court order</p>
-							<span class="ab-chain-link" aria-hidden="true"></span>
-							<p class="ab-chain-to">leads to jurisdiction and enforcement.</p>
-						</div>
-						<div class="ab-chain reveal reveal-d2">
-							<p class="ab-chain-from">An inspector general</p>
-							<span class="ab-chain-link" aria-hidden="true"></span>
-							<p class="ab-chain-to">
-								leads to appropriations, oversight, public records, and
-								eventually an entirely different question from the one I started
-								with.
-							</p>
-						</div>
-					</div>
+					<section class="mind-dossiers reveal" aria-labelledby="mind-dossiers-title">
+						<h3 id="mind-dossiers-title">Follow the thread</h3>
+						<details class="mind-dossier" name="institutional-threads" open>
+							<summary><span class="mind-dossier-symbol" aria-hidden="true"></span><span>A Senate cloture vote</span><span class="mind-dossier-toggle" aria-hidden="true"></span></summary>
+							<div class="mind-dossier-thread"><p>becomes a question about institutional design.</p></div>
+						</details>
+						<details class="mind-dossier" name="institutional-threads">
+							<summary><span class="mind-dossier-symbol" aria-hidden="true"></span><span>A court order</span><span class="mind-dossier-toggle" aria-hidden="true"></span></summary>
+							<div class="mind-dossier-thread"><p>leads to jurisdiction and enforcement.</p></div>
+						</details>
+						<details class="mind-dossier" name="institutional-threads">
+							<summary><span class="mind-dossier-symbol" aria-hidden="true"></span><span>An inspector general</span><span class="mind-dossier-toggle" aria-hidden="true"></span></summary>
+							<div class="mind-dossier-thread"><p>leads to appropriations, oversight, public records, and eventually an entirely different question from the one I started with.</p></div>
+						</details>
+					</section>
 
 					<div class="ab-creed reveal">
 						<p>
@@ -388,13 +447,11 @@
 			</section>
 
 			<!-- ══════════ 05 · Watching cities move ══════════ -->
-			<section class="ab-section" id="systems">
+			<section class="ab-section" id="systems" data-mind-room>
 				<div class="container">
-					<p class="ab-label reveal"><span>05</span> Watching cities move</p>
-					<h2 class="ab-title reveal">
-						There is something satisfying about watching a complicated system
-						<em>quietly work</em>
-					</h2>
+					<a class="world-back" href="#mind-city">← Return to Mind City</a>
+					<div class="world-room-head"><h2 class="ab-title reveal">Watching cities move.</h2><p class="world-room-lead reveal">There is something satisfying about watching a complicated system
+						<em>quietly work</em></p></div>
 
 					<div class="ab-two-col">
 						<div class="ab-essay reveal">
@@ -571,19 +628,17 @@
 			</section>
 
 			<!-- ══════════ 06 · Bookshelf ══════════ -->
-			<section class="ab-section ab-section-warm" id="bookshelf">
+			<section class="ab-section ab-section-warm" id="bookshelf" data-mind-room>
 				<div class="container">
-					<p class="ab-label reveal"><span>06</span> On my bookshelf</p>
-					<h2 class="ab-title reveal">
-						This is not a reading list, just books that left me with
-						<em>something worth remembering</em>
-					</h2>
+					<a class="world-back" href="#mind-city">← Return to Mind City</a>
+					<div class="world-room-head"><h2 class="ab-title reveal">The library.</h2><p class="world-room-lead reveal">This is not a reading list, just books that left me with
+						<em>something worth remembering</em></p></div>
 					<p class="ab-lede reveal">
 						I read across energy, cities, institutions, inequality,
 						environmental policy, and political life.
 					</p>
 
-					<div class="ab-shelf">
+					<div class="ab-shelf" data-orbit="books">
 						<article class="bk reveal">
 							<div class="bk-cover">
 								<img
@@ -695,14 +750,12 @@
 			</section>
 
 			<!-- ══════════ 07 · On screen ══════════ -->
-			<section class="ab-section" id="screen">
+			<section class="ab-section" id="screen" data-mind-room>
 				<div class="container">
-					<p class="ab-label reveal"><span>07</span> On screen</p>
-					<h2 class="ab-title reveal">
-						Even my television has <em>procedures</em>
-					</h2>
+					<a class="world-back" href="#mind-city">← Return to Mind City</a>
+					<div class="world-room-head"><h2 class="ab-title reveal">The cinema.</h2><p class="world-room-lead reveal">Even my television has <em>procedures</em></p></div>
 
-					<div class="ab-watch">
+					<div class="ab-watch" data-orbit="shows">
 						<article class="wt reveal">
 							<div class="wt-art">
 								<img
@@ -790,9 +843,10 @@
 			</section>
 
 			<!-- ══════════ 08 · A few other things ══════════ -->
-			<section class="ab-section ab-section-tail" id="else">
+			<section class="ab-section ab-section-tail" id="else" data-mind-room>
 				<div class="container">
-					<p class="ab-label reveal"><span>08</span> A few other things</p>
+					<a class="world-back" href="#mind-city">← Return to Mind City</a>
+					<h2 class="ab-title reveal">The theater.</h2>
 					<p class="ab-tail-lead reveal">
 						When I am not thinking about cities, institutions, or
 						transportation:
@@ -820,6 +874,17 @@
 							</span>
 							Orchestra
 						</li>
+					</ul>
+					<p class="ab-tail-note reveal">
+						Some interests are better left unexplained. They are simply fun.
+					</p>
+				</div>
+			</section>
+			<section class="ab-section ab-section-tail" id="stadium" data-mind-room>
+				<div class="container">
+					<a class="world-back" href="#mind-city">← Return to Mind City</a>
+					<div class="world-room-head"><h2 class="ab-title">The stadium.</h2><p class="world-room-lead">A little time away from work, in the stands.</p></div>
+					<ul class="ab-tail reveal">
 						<li>
 							<span class="ab-tail-ico" aria-hidden="true">
 								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -830,12 +895,27 @@
 							</span>
 							Basketball
 						</li>
+
+						<li>NBA</li>
+						<li>NHL</li>
 					</ul>
-					<p class="ab-tail-note reveal">
-						Some interests are better left unexplained. They are simply fun.
-					</p>
+					<p class="ab-tail-note reveal">Some interests are better left unexplained. They are simply fun.</p>
 				</div>
 			</section>
+				<section class="ab-section" id="institute" data-mind-room>
+					<div class="container">
+						<a class="world-back" href="#mind-city">← Return to Mind City</a>
+						<div class="world-room-head"><h2 class="ab-title">The Institute of Urban Studies.</h2><p class="world-room-lead">Where curiosity becomes research.</p></div>
+						<p class="ab-lede">My academic work explores transportation, urban planning, geography, and spatial analytics.</p>
+						<div class="mind-institute-links">
+							<a href="research.html"><strong>Research</strong><span>Explore my research projects and papers ↗</span></a>
+							<a href="professional-work.html"><strong>Professional work</strong><span>Explore my applied planning and analytical work ↗</span></a>
+						</div>
+					</div>
+				</section>
+				</div>
+			</section>
+
 		</main>
 
 		<!-- ══ Footer ══ -->
@@ -876,5 +956,8 @@
 
 		<script src="../js/home.js"></script>
 		<script src="../js/about.js"></script>
+		<script src="../js/about-experience.js?v=20261225-32"></script>
+		<script src="../js/about-world.js?v=20261225-32"></script>
+		<script src="../js/mind-city.js?v=20261225-36"></script>
 	</body>
 </html>
