@@ -19,20 +19,25 @@
 	const pauseButton = document.getElementById('world-pause');
 	const siteNav = document.getElementById('site-nav');
 
+	const light=window.DioramaLight;
 	const VERTEX = `
 		attribute vec3 position;
 		attribute vec3 color;
 		uniform mat4 camera;
 		varying vec3 paint;
+		${light.vertex}
 		void main() {
+			vec3 worldPosition=position;
+			${light.vertexBody}
 			gl_Position = camera * vec4(position, 1.0);
 			paint = color;
 		}
 	`;
 	const FRAGMENT = `
-		precision mediump float;
+		precision highp float;
 		varying vec3 paint;
-		void main() { gl_FragColor = vec4(paint,1.0); }
+		${light.fragment}
+		void main() { gl_FragColor = vec4(shadeDiorama(paint),1.0); }
 	`;
 
 	function shader(type, source) {
@@ -57,7 +62,7 @@
 	gl.useProgram(program);
 	gl.enable(gl.DEPTH_TEST);
 	gl.depthFunc(gl.LEQUAL);
-	gl.clearColor(16 / 255, 39 / 255, 47 / 255, 1);
+	gl.clearColor(19 / 255, 39 / 255, 56 / 255, 1);
 	const posLoc = gl.getAttribLocation(program, 'position');
 	const colorLoc = gl.getAttribLocation(program, 'color');
 	const matrixLoc = gl.getUniformLocation(program, 'camera');
@@ -72,8 +77,8 @@
 	const colors = {
 		grass: '#afbd87', greener: '#91ad7d', lawn: '#a7b784', darkGrass: '#728d65',
 		stone: '#a09777', cliff: '#857459', sand: '#e9d6a8',
-		sea: '#558d90', shallow: '#7bb1a8', water: '#4a888c',
-		road: '#677b76', pavement: '#cfc5a5', cream: '#f5dfb5',
+		sea: '#315b77', shallow: '#488a91', water: '#468c9a',
+		road: '#5d656b', pavement: '#d3c9b5', cream: '#f5dfb5',
 		brick: '#b97b60', roof: '#a85443', red: '#c86a4e', navy: '#375765',
 		window: '#3c5c66', ink: '#28434a', glass: '#719ba2',
 		forest: '#5f846b', leaf: '#80a370', bark: '#846e4e',
@@ -172,11 +177,11 @@
 	}
 	function island(out,x,z,rx,rz,grass,variant) {
 		// A faceted coastal cross-section and hand-cut colored land tile.
-		const n=18;
+		const n=40;
 		const ring=[];
 		for (let i=0;i<n;i++) {
 			const a=i*TAU/n;
-			const f=1+Math.sin(i*2.6+variant)*.058;
+			const f=1+Math.sin(i*2.6+variant)*.021;
 			ring.push([x+Math.cos(a)*rx*f,.80,z+Math.sin(a)*rz*f]);
 		}
 		ellipse(out,x,-1.30,z,rx*1.20,rz*1.22,colors.sea,52);
@@ -224,6 +229,14 @@
 		box(out,x-w*.29,y+h*.48,z+d/2+.025,w*.22,h*.23,.05,colors.window);
 		box(out,x+w*.29,y+h*.48,z+d/2+.025,w*.22,h*.23,.05,colors.window);
 		box(out,x+w/2+.025,y+h*.40,z,w*.025,h*.24,d*.28,colors.window);
+		for(let j=0;j<3;j++){
+			const xx=x+(j-1)*w*.26;
+			box(out,xx,y+h*.44,z+d/2+.038,w*.18,h*.31,.05,'#f2dfc3');
+			box(out,xx,y+h*.49,z+d/2+.071,w*.12,h*.20,.025,'#455766');
+			box(out,xx,y+h*.40,z+d/2+.075,w*.23,.045,.13,'#cbb69b');
+		}
+		box(out,x,y+h-.05,z,w*1.03,.08,d*1.03,'#e3d2b5');
+		for(let j=0;j<4;j++)beam(out,x-w*.54,z-d*.55+j*d*.35,x+w*.54,z-d*.55+j*d*.35,y+h+.02,.018,.018,'#9b5947');
 		if(style===1) {
 			box(out,x+w*.29,y+h*.8,z-d*.2,.23,h*.64,.23,colors.brick);
 		}
@@ -325,6 +338,98 @@
 		box(out,x-.15,y+.808,z+.1,.35,.025,.2,'#8ca78b');
 		box(out,x+.24,y+.808,z-.13,.32,.025,.29,'#88aeb0');
 	}
+	// Architecture is an original, simplified model based on the recognizable
+	// silhouettes of the named places, not a survey-grade reconstruction.
+	function facade(out,x,y,z,w,h,d,body,rows,cols,cap='#e4d9c4'){
+		windowGrid(out,x,y,z,w,h,d,cols,rows,body);
+		for(let j=0;j<=rows;j++){
+			const yy=y+.12+j*(h-.22)/rows;
+			box(out,x,yy,z,w+.06,.045,d+.06,cap);
+		}
+		for(let i=0;i<=cols;i++){
+			box(out,x-w/2+i*w/cols,y+.08,z+d/2+.025,.06,h-.12,.05,cap);
+			box(out,x+w/2+.035,y+.08,z-d/2+i*d/cols,.05,h-.12,.06,cap);
+		}
+	}
+	function huilan(out,x,z){
+		// Huilan Pavilion: octagonal base, red timber, glazed double eaves.
+		cylinder(out,x,.52,z,1.48,1.48,.26,'#bcb5a5',8);
+		cylinder(out,x,.78,z,1.32,1.32,.19,'#e5d4b3',8);
+		for(let i=0;i<8;i++){
+			const a=i*TAU/8+Math.PI/8;
+			cylinder(out,x+Math.cos(a)*.99,.96,z+Math.sin(a)*.99,.085,.075,1.48,'#a74637',10);
+			beam(out,x+Math.cos(a)*1.26,z+Math.sin(a)*1.26,x+Math.cos(a+TAU/8)*1.26,z+Math.sin(a+TAU/8)*1.26,1.00,.045,.22,'#d7bf8d');
+		}
+		cylinder(out,x,.96,z,.65,.65,1.42,'#cfb58c',8);
+		cylinder(out,x,2.42,z,1.55,1.55,.10,'#493f35',8);
+		cylinder(out,x,2.52,z,1.56,.99,.28,'#2d615f',8);
+		cylinder(out,x,2.80,z,.99,.65,.39,'#3c7771',8);
+		cylinder(out,x,3.19,z,.65,.65,.62,'#a84939',8);
+		cylinder(out,x,3.81,z,1.13,1.13,.10,'#473f34',8);
+		cylinder(out,x,3.91,z,1.13,.12,.64,'#32716b',8);
+		cylinder(out,x,4.55,z,.15,.04,.32,'#d4aa62',8);
+	}
+	function cathedral(out,x,z){
+		const y=.84,stone='#b9a28c',roofColor='#a34f3f';
+		facade(out,x,y,z,3.9,2.6,3.1,stone,2,5,'#d9c6ab');
+		roofHip(out,x,3.44,z,4.12,3.27,1.1,roofColor);
+		for(const dx of [-1.35,1.35]){
+			facade(out,x+dx,y,z+1.05,.86,4.2,1.09,'#b9a68f',3,1,'#ddc8a6');
+			box(out,x+dx,4.8,z+1.05,1.05,.15,1.25,'#e0cbb0');
+			cylinder(out,x+dx,4.95,z+1.05,.72,.04,1.68,roofColor,4);
+			cylinder(out,x+dx,6.63,z+1.05,.028,.028,.35,'#d4b06b',6);
+			box(out,x+dx,6.82,z+1.05,.26,.045,.04,'#d4b06b');
+		}
+		box(out,x,1.0,z+1.58,.68,1.53,.07,'#604b40');
+		cylinder(out,x,2.55,z+1.58,.40,.40,.06,'#d8c4a1',12);
+		box(out,x,2.77,z+1.69,.45,.55,.04,'#53666a');
+	}
+	function bartle(out,x,z){
+		// Glenn G. Bartle Library Tower: modern vertical slab and stone bands.
+		const y=.83;
+		facade(out,x,y,z,5.0,1.52,3.6,'#aa8a77',2,7,'#cfc5b6');
+		facade(out,x-.35,2.35,z-.22,2.55,5.6,2.1,'#b3aa99',10,4,'#d9d5c8');
+		for(let j=0;j<10;j++){
+			const yy=2.52+j*.52;
+			box(out,x-.35,yy,z+.85,2.31,.22,.035,'#5a7177');
+			box(out,x+.94,yy,z-.22,.035,.22,1.87,'#526c78');
+		}
+		box(out,x-.35,7.95,z-.22,2.70,.17,2.23,'#d7d5ca');
+		box(out,x-.35,8.12,z-.22,1.48,.36,1.21,'#a6aca6');
+	}
+	function fisher(out,x,z){
+		// Fisher Fine Arts Library: red-brick Venetian Gothic with steep roof.
+		const y=.83,brick='#a95544',trim='#d5a68a';
+		facade(out,x,y,z,4.45,2.85,2.7,brick,2,6,trim);
+		roofHip(out,x,3.68,z,4.68,2.92,1.4,'#4b6260');
+		for(let i=0;i<5;i++){
+			const xx=x-1.66+i*.83;
+			box(out,xx,1.48,z+1.39,.51,1.47,.07,'#cda991');
+			box(out,xx,1.58,z+1.43,.36,1.23,.045,'#45616c');
+			triangle(out,[xx-.18,2.81,z+1.465],[xx+.18,2.81,z+1.465],[xx,3.12,z+1.465], '#45616c');
+			box(out,xx,1.63,z+1.465,.045,1.17,.025,trim);
+		}
+		for(const dx of [-1.8,1.8]){
+			facade(out,x+dx,y,z-.66,.62,3.92,.75,brick,4,1,trim);
+			cylinder(out,x+dx,4.75,z-.66,.48,.03,.81,'#4b6260',8);
+		}
+	}
+	function phillyHall(out,x,z){
+		const y=.83;
+		facade(out,x,y,z,4.6,2.25,3.5,'#d7d0c0',2,6,'#f2e7d3');
+		for(let i=0;i<4;i++)box(out,x+(i-1.5)*1.12,2.98,z+1.34,.68,.53,.75,'#c9c4b6');
+		roofHip(out,x,3.08,z,4.74,3.62,.61,'#8d9690');
+		facade(out,x,3.1,z,1.5,2.45,1.5,'#d9d4ca',3,2,'#eee2ce');
+		box(out,x,5.55,z,1.66,.18,1.66,'#e6dac8');
+		facade(out,x,5.73,z,1.10,1.72,1.10,'#d5cec0',2,1,'#f1e6d4');
+		box(out,x,6.30,z+.575,.72,.70,.055,'#f1e6d1');
+		box(out,x,6.43,z+.62,.035,.39,.03,'#4d5458');
+		box(out,x+.15,6.72,z+.62,.30,.035,.03,'#4d5458');
+		cylinder(out,x,7.45,z,.76,.35,.81,'#9ca49f',8);
+		cylinder(out,x,8.26,z,.35,.12,.43,'#d6c9aa',8);
+		cylinder(out,x,8.69,z,.11,.07,.64,'#596a65',8);
+		sphere(out,x,9.4,z,.1,.12,.1,'#596a65',8,4);
+	}
 	const world = [];
 
 	// Qingdao: an imagined coast with a pier, hillside houses, mountains,
@@ -333,9 +438,9 @@
 	road(world,-29,4,-12.0,4,1.06);
 	road(world,-22,4,-22,-4,.84);
 	road(world,-29,1,-18,1,.65);
-	mountain(world,-26,-2,3.75,4.4,'#879c76');
-	mountain(world,-22.3,-3.1,3.2,4.9,'#7d9471');
-	mountain(world,-17.3,-3.3,2.8,3.2,'#90a178');
+	mountain(world,-26,-3.7,2.8,2.25,'#819979');
+	mountain(world,-22.3,-4.4,2.6,2.8,'#7d9471');
+	mountain(world,-17.3,-4.6,2.3,1.85,'#90a178');
 	const qhouses=[
 		[-28.2,1.6,1.6,1.15,1.2],[-25.7,1.5,1.25,1.35,1.25],[-23.6,1.6,1.3,1.1,1.2],
 		[-28.2,6.3,1.4,1.2,1.2],[-25.9,6.4,1.5,1.2,1.3],[-22.7,6.3,1.7,1.3,1.45],
@@ -350,14 +455,29 @@
 		tree(world,x,z,.65+random()*.25,i%2);
 	}
 	[-27,-23.6,-20,-18.2,-13.8].forEach((x,i)=>{tree(world,x,7.3,.75,i%2);lamp(world,x,3.25);});
-	// Pier pavilion, lantern and boats.
+	// Real landmark silhouettes: Zhanqiao and Huilan Pavilion, St Michael's Cathedral.
 	bridge(world,-27.2,7.3,-32.0,10.2,.59);
-	box(world,-32.1,.57,10.25,2.05,.18,1.65,'#c3b18a');
-	for(let i=0;i<4;i++) {
-		const x=-32.7+(i%2)*1.2,z=9.8+Math.floor(i/2)*.9;
-		cylinder(world,x,.75,z,.08,.07,.96,'#b85443',7);
+	huilan(world,-32.1,10.25);
+	cathedral(world,-21.2,-1.1);
+	for(let i=0;i<6;i++){
+		const xx=-29+i*1.52;
+		house(world,xx,3.03,1.03,1.05,1.55+(i%3)*.2,'#dec4a3',i%2?'#b86246':'#9d4e3b',1);
 	}
-	roofHip(world,-32.1,1.76,10.25,2.1,1.65,.55,'#b75c42');
+	for(const [xx,zz] of [[-28,-.8],[-25,-1.2],[-17.7,-1.2],[-15,-1.05],[-21,6.6],[-19,6.8]]){
+		house(world,xx,zz,1.23,1.27,1.85,'#dcc4a1','#ad5943',1);
+	}
+	// Waterfront embankment, paving, flags, ripple lines and pier columns.
+	for(let i=0;i<14;i++){
+		const xx=-28.9+i*1.13;
+		const zz=8.12-Math.pow((xx+21)/8,2)*1.62;
+		box(world,xx,.48,zz,1.2,.36,.41,'#b5b1a0');
+		box(world,xx,.85,zz,1.2,.08,.55,'#d9d2bf');
+		if(i%2===0)lamp(world,xx,zz-.25,.89);
+	}
+	for(let i=0;i<34;i++){
+		const xx=-32+random()*22,zz=9.0+random()*3.1;
+		road(world,xx,zz,xx+.4+random()*.9,zz+.01,.035,-1.235,i%3===0?'#75b1b6':'#4c8397');
+	}
 	ellipse(world,-14.6,.86,7.2,.94,.94,'#e3d4b0',18);
 	cylinder(world,-14.6,.85,7.2,.42,.31,.87,'#efe5c9',12);
 	cylinder(world,-14.6,1.72,7.2,.32,.29,.48,'#b45f49',12);
@@ -384,16 +504,20 @@
 	road(world,-3.1,-5.6,2.5,-5.1,1.7,.846,'#6f9da0');
 	road(world,2.5,-5.1,8,-3.9,1.7,.846,'#6f9da0');
 	bridge(world,-3.6,-6.6,-3.6,-4.3,.88);
-	campusHall(world,-5.6,-2.2,3.0,2.35,2.5);
-	campusHall(world,.3,-2.6,4.3,2.90,2.65);
-	campusHall(world,5.8,-1.8,3.0,2.35,2.35);
-	// Landmark central campus clock tower.
-	windowGrid(world,.3,3.43,-2.6,1.0,1.9,1.0,2,2,'#a36d58');
-	box(world,.3,5.34,-2.6,1.16,.13,1.16,'#e2ccb0');
-	roofHip(world,.3,5.47,-2.6,1.27,1.27,.93,'#3e5c60');
-	box(world,.3,4.92,-2.075,.4,.38,.035,'#eeddbd');
-	box(world,.3,5.04,-2.045,.035,.20,.04,'#39525a');
-	box(world,.39,5.08,-2.043,.19,.035,.04,'#39525a');
+	bartle(world,.3,-2.6);
+	facade(world,-5.7,.83,-2.2,3,2.8,2.35,'#ae8471',3,4,'#d6c8b5');
+	facade(world,5.8,.83,-1.8,3.0,2.75,2.35,'#a59f95',3,4,'#d5d0bc');
+	facade(world,-6.8,.83,1.05,1.75,1.38,1.5,'#b69b80',2,3,'#d1c1a4');
+	// Academic quadrangle paths and autumn campus tree canopy.
+	for(let i=0;i<7;i++){
+		let xx=-7.4+i*2.5;
+		road(world,xx,-.2,xx,3.4,.12,.893,'#e0d5b2');
+		for(let j=0;j<2;j++){
+			const zz=-6.7-j*.85;
+			cylinder(world,xx,.84,zz,.08,.045,.56,'#746459',7);
+			sphere(world,xx,1.75,zz,.57,.70,.58,['#b8894c','#c38f56','#a56446','#c8ae66'][i%4],10,6);
+		}
+	}
 	townSquare(world,-2.5,2.1,1.48);
 	townSquare(world,4.7,2.0,1.5);
 	mapTable(world,-1.25,2.4); mapTable(world,4.7,2.4);
@@ -440,17 +564,28 @@
 	tower(world,23.0,-3.55,1.60,1.8,7.90,'#456874',2);
 	tower(world,25.9,-3.2,1.8,1.5,5.50,'#7a9fa1',1);
 	tower(world,28.1,-2.9,1.6,1.6,4.25,'#668b8d',0);
-	civic(world,20.4,.95,2.45,2.05);
+	phillyHall(world,21.0,.95);
 	tower(world,26.15,1.20,1.7,1.65,3.9,'#b8a68d',0);
 	house(world,16.1,1.1,1.4,1.45,1.65,'#b77d61','#864f45',1);
 	house(world,28.5,1.1,1.5,1.5,1.7,'#c49c75','#9c654d');
 	// Civic destination: a library and small theater, with their own plazas.
-	civic(world,20.6,6.0,3.15,2.30);
+	fisher(world,20.6,6.0);
+	civic(world,15.4,-3.0,2.65,2.0);
 	box(world,27.15,.84,6.0,3.0,2.15,2.55,'#405566');
 	box(world,27.15,2.99,6.0,3.2,.20,2.7,'#d2a765');
 	box(world,27.15,2.0,7.3,2.7,.48,.12,'#d1a563');
 	box(world,27.15,.85,7.3,1.10,1.1,.12,'#263d4a');
 	for(let i=0;i<4;i++) box(world,26.0+i*.77,2.14,7.39,.16,.15,.04,'#f7dc9e');
+	// Philadelphia row houses, cornices, storefronts and street grain.
+	for(let i=0;i<5;i++){
+		let xx=24.0+i*.98;
+		facade(world,xx,.83,2.1,.86,1.75,1.45,['#a85948','#b77755','#d3b999'][i%3],3,2,'#d9bc9c');
+		box(world,xx,2.60,2.1,.98,.12,1.56,'#6c7269');
+	}
+	for(let i=0;i<4;i++){
+		let xx=15.4+i*1.15;
+		facade(world,xx,.83,0.45,.99,1.75,1.32,'#ad715c',3,2,'#d2bca0');
+	}
 	// Open planning model, gardens and civic greenery.
 	townSquare(world,15.5,5.8,1.18);
 	mapTable(world,15.7,5.5);
@@ -572,6 +707,13 @@
 		for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)out[c*4+r]+=a[k*4+r]*b[c*4+k];
 		return out;
 	}
+	// The static light atlas creates real cast shadows under the streets,
+	// rooflines and trees; live objects receive the same soft sunlight.
+	const sunMatrix=mm(ortho(105,83,.1,200),lookAt([-53,89,64],[0,0,0]));
+	const sunlight=light.create(gl,sunMatrix,[{b:staticBuffer,count:world.length/6}],2048);
+	gl.useProgram(program);
+	gl.clearColor(19/255,39/255,56/255,1);
+	light.apply(gl,program,sunlight,.83);
 	function project(m,p){
 		const x=m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],y=m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13];
 		return [(x*.5+.5)*stage.clientWidth,(-y*.5+.5)*stage.clientHeight];
@@ -586,12 +728,12 @@
 	}
 
 	const locations=[
-		{focus:[-1.1,7.2,0],zoom:51.5,yaw:.25,avatar:[-23.2,4],name:'The little world'},
-		{focus:[-22,1.8,2],zoom:22,yaw:.40,avatar:[-24.4,4],name:'Qingdao · Home'},
-		{focus:[-16.5,1.65,4.1],zoom:20,yaw:.36,avatar:[-17.7,4.4],name:'Qingdao · Early curiosity'},
-		{focus:[-2.7,1.90,.3],zoom:20,yaw:.28,avatar:[-3.2,2.7],name:'Binghamton · Geography'},
-		{focus:[3.7,1.9,.5],zoom:20,yaw:.20,avatar:[3.7,2.5],name:'Binghamton · Planning'},
-		{focus:[21,2.8,1.1],zoom:23,yaw:.31,avatar:[16.1,4],name:'Philadelphia · Today'},
+		{focus:[-21,5.4,1.0],zoom:28,yaw:.40,avatar:[-23.2,4],name:'Qingdao · The little world'},
+		{focus:[-23,2.4,2],zoom:22,yaw:.40,avatar:[-24.4,4],name:'Qingdao · Home'},
+		{focus:[-20.4,2.8,2.9],zoom:21.5,yaw:.36,avatar:[-17.7,4.4],name:'Qingdao · Early curiosity'},
+		{focus:[-1.3,3.5,.3],zoom:22,yaw:.28,avatar:[-3.2,2.7],name:'Binghamton · Geography'},
+		{focus:[2.4,3.4,.5],zoom:22,yaw:.20,avatar:[3.7,2.5],name:'Binghamton · Planning'},
+		{focus:[21,4.0,1.1],zoom:24,yaw:.31,avatar:[16.1,4],name:'Philadelphia · Today'},
 		{focus:[9,2.4,0.5],zoom:37,yaw:.34,avatar:[23.0,5.2],name:'A world of curiosity'}
 	];
 	let sizes=[];
@@ -677,8 +819,8 @@
 			const slide=(1-heroWeight)*(1-endWeight*.35)*zoom*aspect*.19;
 			focus[0]-=Math.cos(yaw)*slide;
 			focus[2]+=Math.sin(yaw)*slide;
-			focus[1]+=heroWeight*.6;
-			zoom=Math.max(zoom,heroWeight*45/aspect*1.35);
+			focus[1]+=heroWeight*1.5;
+			zoom=Math.max(zoom,heroWeight*30/aspect*1.2);
 		}
 		const elevation=mobile?.62:.66;
 		const eye=[focus[0]+Math.sin(yaw)*65,focus[1]+elevation*65,focus[2]+Math.cos(yaw)*65];
@@ -711,9 +853,9 @@
 		progressBar.style.transform='scaleX('+(current/(locations.length-1)).toFixed(4)+')';
 		const overview=current<.5||current>5.7;
 		const hub=current>5.65&&!mobile;
-		positionLabel('qingdao',[-22,5.8,-.8],matrix,overview&&!mobile&&!hub);
-		positionLabel('binghamton',[0,6.4,-2.3],matrix,overview&&!mobile&&!hub);
-		positionLabel('philadelphia',[23,9.2,-3.0],matrix,overview&&!mobile&&!hub);
+		positionLabel('qingdao',[-21,7,-.8],matrix,overview&&!mobile&&!hub);
+		positionLabel('binghamton',[0,8.7,-2.3],matrix,overview&&!mobile&&!hub&&current>5.7);
+		positionLabel('philadelphia',[23,9.2,-3.0],matrix,overview&&!mobile&&!hub&&current>5.7);
 		positionLabel('traveler',[ax,3.05,az],matrix,!hub,nearest===3||nearest===4?-30:0,nearest===3||nearest===4?12:0);
 		positionLabel('mark',[-1.5,2.94,1.65],matrix,nearest===3,24,-17);
 		positionLabel('frank',[5.25,2.94,1.65],matrix,nearest===4,24,-17);

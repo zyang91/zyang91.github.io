@@ -368,3 +368,14 @@ body.world-page .site-nav {
 	.world-page #bookshelf .orbit-controls, .world-page #screen .orbit-controls { margin-top: -6px; }
 	.world-page .orbit-details { min-height: 270px; }
 }
+
+/* The opening is now a closer architectural portrait, not a remote map. */
+.world-stage,.world-backdrop { background:#132738; }
+.world-stage.world-ready .world-map-tag { background:#132738e8; }
+.world-stage.world-ready .world-npc-tag { background:#f0ebd9; }
+.world-stage.world-ready .world-avatar-tag { background:#f6c65d;color:#182e3c; }
+@media(min-width:761px) {
+	.world-intro { padding-top:clamp(92px,11vh,127px); }
+	.world-intro h1 { font-size:clamp(3.2rem,5.6vw,6.2rem); }
+	.world-intro-content { grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr); }
+}

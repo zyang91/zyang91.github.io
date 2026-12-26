@@ -22,8 +22,8 @@
 		<link rel="stylesheet" href="../css/about.css" />
 		<link rel="stylesheet" href="../css/about-experience.css?v=20261225-32" />
 		<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800;900&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet" />
-		<link rel="stylesheet" href="../css/about-world.css?v=20261225-32" />
-		<link rel="stylesheet" href="../css/mind-city.css?v=20261225-36" />
+		<link rel="stylesheet" href="../css/about-world.css?v=20261226-5" />
+		<link rel="stylesheet" href="../css/mind-city.css?v=20261226-5" />
 		<script src="../js/analytics.js" defer></script>
 		<noscript><style>.about-page .reveal { opacity: 1; transform: none; }</style></noscript>
 	</head>
@@ -200,7 +200,7 @@
 					<div class="mind-market" aria-hidden="true"></div>
 					<div class="mind-heading">
 						<div>
-							<h2>Zhanchao<br>Mind City<span>.</span></h2>
+							<h2>Zhanchao<br> Mind City<span>.</span></h2>
 							<p>A city built from curiosity.</p>
 						</div>
 						<a class="mind-return-story" href="#story">↑ Return to the journey</a>
@@ -216,8 +216,19 @@
 						<a href="#systems" class="mind-pin" data-mind-target="systems"><i></i><span>Central Station</span><b>↗</b></a>
 						<a href="#else" class="mind-pin" data-mind-target="else"><i></i><span>Theater</span><b>↗</b></a>
 					</div>
+					<nav class="mind-transit" aria-label="Travel between city districts">
+						<div class="mind-transit-head"><strong id="mind-district-name">City overview</strong><span id="mind-district-description">Explore the entire city</span></div>
+						<div class="mind-transit-line">
+							<button type="button" data-district="0" aria-current="step">Overview</button>
+							<button type="button" data-district="1">Civic</button>
+							<button type="button" data-district="2">University</button>
+							<button type="button" data-district="3">Culture</button>
+							<button type="button" data-district="4">Waterfront</button>
+							<button type="button" data-district="5">Gateway</button>
+						</div>
+					</nav>
 					<div class="mind-instructions">
-						<div class="mind-instruction"><span class="mind-dot"></span> Select a building to explore</div>
+						<div class="mind-instruction"><span class="mind-dot"></span> Scroll to travel · Select a building to explore</div>
 						<details class="mind-directory">
 							<summary>City directory <span aria-hidden="true">＋</span></summary>
 							<nav aria-label="City directory">
@@ -957,7 +968,8 @@
 		<script src="../js/home.js"></script>
 		<script src="../js/about.js"></script>
 		<script src="../js/about-experience.js?v=20261225-32"></script>
-		<script src="../js/about-world.js?v=20261225-32"></script>
-		<script src="../js/mind-city.js?v=20261225-37"></script>
+		<script src="../js/diorama-light.js?v=1"></script>
+		<script src="../js/about-world.js?v=20261226-5"></script>
+		<script src="../js/mind-city.js?v=20261226-5"></script>
 	</body>
 </html>
