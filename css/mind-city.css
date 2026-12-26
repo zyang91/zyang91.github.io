@@ -380,3 +380,74 @@ html.mind-locked { overflow:hidden;scroll-behavior:auto!important; }
  }
  .mind-city:has(#travel.is-active) .mind-interior-caption span { font-size:.59rem; }
 }
+
+/* Mind City 2 — a camera-driven city tour. The bottom line is the city's
+   navigation, not a document scrollbar. It never appears inside a room. */
+.mind-city { --city-night:#112933; }
+.mind-heading { top:clamp(77px,9vh,105px); }
+.mind-heading h2 { font-size:clamp(2.7rem,4.8vw,5.2rem); }
+.mind-heading p { max-width:28ch; }
+.mind-sky { background:linear-gradient(180deg,#112933 0%,#11293300 25%,#11293300 78%,#112933 100%); }
+.mind-transit {
+	position:absolute;left:4vw;bottom:76px;z-index:4;
+	width:min(720px,calc(100% - 8vw));color:#f0ead8;
+	transition:opacity .22s;
+}
+.mind-transit-head { display:flex;align-items:baseline;gap:14px;margin-bottom:12px; }
+.mind-transit-head strong { font:750 clamp(1.18rem,2.25vw,1.85rem)/1 var(--display);letter-spacing:-.035em; }
+.mind-transit-head span { font-size:.82rem;color:#b9cbd0; }
+.mind-transit-line { display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px; }
+.mind-transit-line button {
+	position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;
+	background:none;border:0;padding:0 0 6px;
+	color:#b9cbd0;font:600 .78rem var(--text);cursor:pointer;text-align:left;
+}
+.mind-transit-line button::before { content:"";display:block;background:#6a8589;width:100%;height:4px;transition:background .2s; }
+.mind-transit-line button:hover,.mind-transit-line button[aria-current] { color:#fff0c9; }
+.mind-transit-line button:hover::before,.mind-transit-line button[aria-current]::before { background:#f6c65d; }
+.mind-city.is-travelling .mind-transit,.mind-city.is-inside .mind-transit { opacity:0;visibility:hidden;pointer-events:none; }
+.mind-instruction { font-weight:500;font-size:.86rem; }
+.mind-match-frame { position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:25;visibility:hidden;opacity:0; }
+.mind-match-frame.is-frozen { visibility:visible;opacity:1; }
+.mind-match-frame.is-dissolving { opacity:0;transition:opacity .48s cubic-bezier(.28,.6,.26,1); }
+.mind-city:not(.has-renderer) .mind-transit { display:none; }
+@media(max-width:760px) {
+	.mind-heading { top:80px; }
+	.mind-heading h2 { font-size:clamp(2.6rem,8.9vw,4.2rem); }
+	.mind-transit { bottom:84px;left:5vw;width:90vw; }
+	.mind-transit-head { margin-bottom:9px;display:grid;gap:3px; }
+	.mind-transit-head span { font-size:.72rem; }
+	.mind-transit-line { gap:4px; }
+	.mind-transit-line button { font-size:clamp(.54rem,2.3vw,.76rem); }
+	.mind-instruction { font-size:.75rem;line-height:1.35; }
+}
+@media(prefers-reduced-motion:reduce) {
+	.mind-match-frame,.mind-transit,.mind-transit-line button::before { transition:none!important; }
+}
+
+/* Navigation follows the geography rather than forming a cluster of labels. */
+.mind-pin { --pin-stem:12px; padding:7px 9px;font-size:clamp(.67rem,.93vw,.80rem); }
+.mind-city .mind-pin::after { height:var(--pin-stem); }
+.mind-city .mind-pin::before { top:calc(100% + var(--pin-stem) - 3px); }
+.mind-city[data-district]:not([data-district="0"]):not(.is-inside) .mind-heading h2 {
+	font-size:clamp(1.7rem,2.5vw,2.8rem);line-height:.95;
+}
+.mind-city[data-district]:not([data-district="0"]):not(.is-inside) .mind-heading h2 br { display:none; }
+.mind-city[data-district]:not([data-district="0"]):not(.is-inside) .mind-heading p { display:none; }
+.mind-city[data-district]:not([data-district="0"]):not(.is-inside) .mind-sky {
+	background:linear-gradient(180deg,#112933e8 0%,#11293360 15%,#11293300 29%,#11293300 73%,#11293399 86%,#112933 100%);
+}
+.mind-city[data-district]:not([data-district="0"]):not(.is-inside) .mind-heading h2 {
+	text-shadow:0 2px 10px #112933a0;
+}
+@media(max-width:760px) {
+	.mind-pin { font-size:10px;padding:5px 6px; }
+	.mind-city[data-district]:not([data-district="0"]):not(.is-inside) .mind-heading h2 { font-size:1.8rem;max-width:65vw; }
+}
+
+/* Distinct room objects are framed like architectural scale models.
+   The airport retains the dedicated, wider stage tuned in v1. */
+@media(min-width:761px) {
+	.mind-enhanced .mind-city:has([data-mind-room].is-active):not(:has(#travel.is-active)) .mind-rooms { left:47%; }
+	.mind-city:not(:has(#travel.is-active)) .mind-interior-caption strong { max-width:17ch;font-size:clamp(1.35rem,2.2vw,2.6rem); }
+}
