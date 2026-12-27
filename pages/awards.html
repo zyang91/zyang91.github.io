@@ -15,14 +15,20 @@
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..500;1,300..500&display=swap"
 			rel="stylesheet"
 		/>
+		<link rel="preload" as="image" href="../assets/awards/exhibition/frames/000.webp" />
 		<link rel="stylesheet" href="../css/home.css" />
 		<link rel="stylesheet" href="../css/awards.css" />
 		<script src="../js/analytics.js" defer></script>
+		<script>
+			document.documentElement.classList.add('js');
+		</script>
 	</head>
-	<body class="awards-page">
+	<body class="awards-page" id="top">
+		<a class="aw-skip" href="#record">Skip to the full record</a>
+
 		<!-- ══ Navigation ══ -->
 		<header class="site-nav" id="site-nav">
 			<div class="nav-inner">
@@ -43,820 +49,411 @@
 					<a href="professional-work.html">Work</a>
 					<a href="blog.html">Thoughts</a>
 					<a href="cv.html">CV</a>
-					<a href="awards.html" class="active">Awards</a>
+					<a href="awards.html" class="active" aria-current="page">Awards</a>
 					<a href="about-me.html">About</a>
 					<a href="contact.html">Contact</a>
 				</nav>
 			</div>
 		</header>
 
-		<!-- ══ Header ══ -->
-		<section class="aw-hero">
-			<div class="aw-hero-pattern" aria-hidden="true"></div>
-			<div class="container aw-hero-inner">
-				<div class="aw-hero-text">
-					<p class="aw-hero-eyebrow reveal in-view">Awards &amp; Recognition</p>
-					<h1 class="reveal in-view">
-						How this work has been <em>recognized</em>
-					</h1>
-					<p class="aw-hero-statement reveal in-view reveal-d1">
-						This page brings together recognition for my research, scholarship,
-						academic work, and research communication, along with the certificates,
-						ceremonies, posters, and projects behind it.
-					</p>
-					<nav class="aw-chips reveal in-view reveal-d2" aria-label="Sections on this page">
-						<a href="#featured">Featured</a>
-						<a href="#funding">Research Funding</a>
-						<a href="#honors">Academic Honors</a>
-						<a href="#professional">Research &amp; Professional</a>
-						<a href="#communication">Communication</a>
-						<a href="#timeline">Timeline</a>
-					</nav>
-					<p class="aw-hero-meta reveal in-view reveal-d3">
-						University of Pennsylvania · State University of New York ·
-						Binghamton University · 2022–2026
-					</p>
-				</div>
-
-				<!-- the recognition spine: the same transit-line motif as the
-				     homepage framework, drawn here as a chronology -->
-				<div class="aw-spine reveal in-view reveal-d2" aria-hidden="true">
-					<svg viewBox="0 0 230 430" role="presentation">
-						<path class="aw-spine-line" d="M 26 22 V 402" fill="none"
-							stroke="#0b2345" stroke-width="2.4" stroke-linecap="round" />
-
-						<g class="aw-spine-stop s1">
-							<circle cx="26" cy="52" r="11" fill="#ffffff" stroke="#a51c30" stroke-width="4.5" />
-							<text x="52" y="49" font-family="'Source Serif 4', Georgia, serif"
-								font-size="20" font-weight="600" fill="#0b2345">2026</text>
-							<text x="52" y="68" font-family="Inter, sans-serif" font-size="10"
-								letter-spacing="1.4" fill="#0b2345" opacity="0.55">TRANSPORTATION PLANNING</text>
-						</g>
-						<g class="aw-spine-stop s2">
-							<circle cx="26" cy="162" r="11" fill="#ffffff" stroke="#8099b5" stroke-width="4.5" />
-							<text x="52" y="159" font-family="'Source Serif 4', Georgia, serif"
-								font-size="20" font-weight="600" fill="#0b2345">2024</text>
-							<text x="52" y="178" font-family="Inter, sans-serif" font-size="10"
-								letter-spacing="1.4" fill="#0b2345" opacity="0.55">UNIVERSITY &amp; SUNY HONORS</text>
-						</g>
-						<g class="aw-spine-stop s3">
-							<circle cx="26" cy="272" r="11" fill="#ffffff" stroke="#b7c9b7" stroke-width="4.5" />
-							<text x="52" y="269" font-family="'Source Serif 4', Georgia, serif"
-								font-size="20" font-weight="600" fill="#0b2345">2023</text>
-							<text x="52" y="288" font-family="Inter, sans-serif" font-size="10"
-								letter-spacing="1.4" fill="#0b2345" opacity="0.55">FUNDING &amp; POSTER AWARD</text>
-						</g>
-						<g class="aw-spine-stop s4">
-							<circle cx="26" cy="382" r="11" fill="#ffffff" stroke="#d9c5a5" stroke-width="4.5" />
-							<text x="52" y="379" font-family="'Source Serif 4', Georgia, serif"
-								font-size="20" font-weight="600" fill="#0b2345">2022</text>
-							<text x="52" y="398" font-family="Inter, sans-serif" font-size="10"
-								letter-spacing="1.4" fill="#0b2345" opacity="0.55">FIRST GIS RESEARCH</text>
-						</g>
-					</svg>
-				</div>
+		<!-- ══ The walk: a rendered camera path, drawn by js/awards.js ══ -->
+		<div class="aw-stage" id="aw-stage">
+			<canvas
+				role="img"
+				aria-label="A walk into a Beaux-Arts museum at night: a lit facade carved with the words Awards and Recognition, bronze doors, a coffered great hall with the Chancellor’s medal at its center, then walnut, green linen, and daylight rooms"
+			></canvas>
+			<div class="aw-hots" data-room="1">
+				<button type="button" tabindex="-1" class="is-round" data-open="suny" data-k="0" aria-label="Inspect: Chancellor’s Award for Student Excellence medal, 2024" style="--x:51.45;--y:32.87;--w:19.6;--h:34.84"></button>
+				<button type="button" tabindex="-1" data-open="suny" data-k="2" aria-label="Inspect: Award ceremony, State University of New York, April 2024" style="--x:94.97;--y:26.92;--w:19.43;--h:23.03"></button>
 			</div>
-		</section>
+			<div class="aw-hots" data-room="2">
+				<button type="button" tabindex="-1" data-open="harris" data-k="0" aria-label="Inspect: Department of City &amp; Regional Planning award announcement, Weitzman School of Design, 2026" style="--x:61.38;--y:18.17;--w:23.14;--h:46.01"></button>
+			</div>
+			<div class="aw-hots" data-room="3">
+				<button type="button" tabindex="-1" data-open="president" data-k="0" aria-label="Inspect: Recognition ceremony, Binghamton University, April 29, 2024" style="--x:56.51;--y:23.55;--w:25.61;--h:34.78"></button>
+				<button type="button" tabindex="-1" data-open="president" data-k="1" aria-label="Inspect: Honorable mention certificate, April 29, 2024" style="--x:84.79;--y:37.72;--w:9.3;--h:13.1"></button>
+			</div>
+			<div class="aw-hots" data-room="4">
+				<button type="button" tabindex="-1" data-open="talk" data-k="0" aria-label="Inspect: Presenting “Accessibility or Environmental Conservation?”, AAG Annual Meeting, Honolulu, April 2024" style="--x:63.45;--y:27.23;--w:31.23;--h:35.06"></button>
+			</div>
+			<div class="aw-hots" data-room="5">
+				<button type="button" tabindex="-1" data-open="gis23" data-k="0" aria-label="Inspect: Presenting the winning poster at Binghamton University GIS Day, November 2023" style="--x:58.01;--y:26.38;--w:24.87;--h:36.89"></button>
+				<button type="button" tabindex="-1" data-open="gis23" data-k="1" aria-label="Inspect: First Place certificate, November 17, 2023" style="--x:85.77;--y:38.33;--w:8.94;--h:13.57"></button>
+			</div>
+			<div class="aw-hots" data-room="6">
+				<button type="button" tabindex="-1" data-open="gis22" data-k="0" aria-label="Inspect: Presenting the invasive-species project at GIS Day, November 2022" style="--x:58.01;--y:26.38;--w:24.87;--h:36.89"></button>
+				<button type="button" tabindex="-1" data-open="gis22" data-k="1" aria-label="Inspect: First Place certificate, November 18, 2022" style="--x:85.77;--y:28.86;--w:8.94;--h:13.95"></button>
+				<button type="button" tabindex="-1" data-open="gis22" data-k="2" aria-label="Inspect: People’s Choice certificate, November 18, 2022" style="--x:85.77;--y:47.67;--w:8.94;--h:13.63"></button>
+			</div>
+			<div class="aw-hots" data-room="7">
+				<button type="button" tabindex="-1" data-open="summa" data-k="0" aria-label="Inspect: Commencement regalia and honor cords, Binghamton University, Class of 2024" style="--x:51.07;--y:32.31;--w:10.82;--h:26.49"></button>
+				<button type="button" tabindex="-1" data-open="gtu" data-k="0" aria-label="Inspect: Gamma Theta Upsilon induction, Binghamton University" style="--x:63.56;--y:32.52;--w:20.19;--h:26.22"></button>
+				<button type="button" tabindex="-1" data-open="senior" data-k="0" aria-label="Inspect: Certificate, Binghamton University Foundation, April 2024" style="--x:86.08;--y:33.75;--w:8.55;--h:10.83"></button>
+				<button type="button" tabindex="-1" data-open="gorman" data-k="0" aria-label="Inspect: Certificate, Binghamton University Foundation, September 2023" style="--x:86.08;--y:47.15;--w:8.55;--h:10.54"></button>
+			</div>
+		</div>
 
 		<main>
-			<!-- ══ Featured Recognition ══ -->
-			<section class="section" id="featured">
-				<div class="container">
-					<p class="section-label reveal">Featured Recognition</p>
-					<h2 class="section-title reveal">Three recognitions, three stages</h2>
-					<p class="section-intro reveal">
-						The most recent recognition comes from transportation planning at
-						Penn; the earlier two close out the undergraduate record at
-						Binghamton and SUNY.
-					</p>
-
-					<!-- 01 · C. Britton Harris Award -->
-					<article class="aw-lead reveal">
-						<div class="aw-lead-body">
-							<p class="aw-eyebrow">01 · University of Pennsylvania · 2026</p>
-							<h3>C. Britton Harris Award</h3>
-							<p class="aw-inst">
-								Department of City &amp; Regional Planning · Weitzman School of
-								Design
-							</p>
-							<div class="aw-tags">
-								<span>Transportation Planning</span>
-								<span>Academic Recognition</span>
-							</div>
-							<p class="aw-desc">
-								Awarded for excellent work in transportation planning at the
-								University of Pennsylvania.
-							</p>
-							<div class="aw-links">
-								<a href="research.html">Research <span class="arrow" aria-hidden="true">→</span></a>
-								<a href="cv.html#awards">CV <span class="arrow" aria-hidden="true">→</span></a>
-								<a
-									href="https://www.design.upenn.edu/for-students/awards-2026"
-									target="_blank"
-									rel="noopener"
-									>Official Announcement <span class="arrow" aria-hidden="true">→</span></a
-								>
-							</div>
-							<details class="aw-details">
-								<summary><span>View details</span></summary>
-								<div class="aw-details-body">
-									<h4>Related research</h4>
-									<ul>
-										<li>
-											Telework intensity and daily trip-making, a manuscript under
-											review at <em>Transportation Research Part A</em>.
-										</li>
-										<li>
-											Transit service cuts and road congestion in Philadelphia, a
-											working paper.
-										</li>
-									</ul>
-									<h4>Supporting materials</h4>
-									<p>
-										Departmental award announcement, Weitzman School of Design,
-										2026. Certificate and ceremony photographs will be added as
-										they become available.
-									</p>
-								</div>
-							</details>
-						</div>
-						<figure class="aw-lead-figure">
-							<img
-								class="aw-zoom"
-								src="../assets/awards/britton-harris-2026/announcement.jpg"
-								alt="Weitzman School of Design announcement graphic naming Zhanchao Yang as the C. Britton Harris Award recipient for excellent work in transportation planning"
-								loading="lazy"
-								data-caption="Department of City &amp; Regional Planning award announcement, Weitzman School of Design · 2026"
-							/>
-							<figcaption>
-								Departmental award announcement · Weitzman School of Design, 2026
-							</figcaption>
-						</figure>
-					</article>
-
-					<div class="aw-pair">
-						<!-- 02 · SUNY Chancellor's Award -->
-						<article class="aw-card reveal">
-							<figure class="aw-card-figure">
-								<img
-									class="aw-zoom"
-									src="../assets/awards/suny-chancellor-2024/ceremony.jpg"
-									alt="Zhanchao Yang receiving the SUNY Chancellor's Award for Student Excellence at the 2024 ceremony"
-									loading="lazy"
-									data-caption="Chancellor&rsquo;s Award for Student Excellence ceremony, State University of New York · April 2024"
-								/>
-							</figure>
-							<div class="aw-card-body">
-								<p class="aw-eyebrow">02 · State University of New York · 2024</p>
-								<h3>Chancellor&rsquo;s Award for Student Excellence</h3>
-								<div class="aw-tags">
-									<span>University Honor</span>
-									<span>Academic Achievement</span>
-								</div>
-								<blockquote class="aw-quote">
-									In recognition of outstanding academic achievement and
-									contributions to the university community.
-									<cite>Award certificate · April 11, 2024</cite>
-								</blockquote>
-								<details class="aw-details">
-									<summary><span>Supporting materials</span></summary>
-									<div class="aw-details-body">
-										<div class="aw-thumbs">
-											<figure>
-												<img
-													class="aw-zoom"
-													src="../assets/awards/suny-chancellor-2024/certificate.jpg"
-													alt="SUNY Chancellor's Award for Student Excellence certificate presented to Zhanchao Yang, Binghamton University, April 11, 2024"
-													loading="lazy"
-													data-caption="Chancellor&rsquo;s Award for Student Excellence certificate · April 11, 2024"
-												/>
-												<figcaption>Certificate</figcaption>
-											</figure>
-											<figure>
-												<img
-													class="aw-zoom"
-													src="../assets/awards/suny-chancellor-2024/medal.jpg"
-													alt="SUNY Chancellor's Award for Student Excellence medal"
-													loading="lazy"
-													data-caption="Chancellor&rsquo;s Award for Student Excellence medal · 2024"
-												/>
-												<figcaption>Medal</figcaption>
-											</figure>
-										</div>
-										<p>
-											Presented to students nominated by their campus across the
-											State University of New York system.
-										</p>
-									</div>
-								</details>
-							</div>
-						</article>
-
-						<!-- 03 · President's Award -->
-						<article class="aw-card reveal reveal-d1">
-							<figure class="aw-card-figure">
-								<img
-									class="aw-zoom"
-									src="../assets/awards/president-award-2024/ceremony.jpg"
-									alt="Zhanchao Yang receiving the President's Award for Undergraduate Student Excellence at Binghamton University, April 2024"
-									loading="lazy"
-									data-caption="President&rsquo;s Award for Undergraduate Student Excellence recognition ceremony, Binghamton University · April 29, 2024"
-								/>
-							</figure>
-							<div class="aw-card-body">
-								<p class="aw-eyebrow">03 · Binghamton University · 2024</p>
-								<h3>
-									President&rsquo;s Award for Undergraduate Student Excellence
-								</h3>
-								<div class="aw-tags">
-									<span>University Honor</span>
-									<span class="is-red">Honorable Mention</span>
-								</div>
-								<p class="aw-desc">
-									University recognition for academic achievement and engagement
-									during undergraduate study. Presented as a senior honorable
-									mention at the Undergraduate Student Excellence recognition
-									ceremony.
-								</p>
-								<details class="aw-details">
-									<summary><span>Supporting materials</span></summary>
-									<div class="aw-details-body">
-										<div class="aw-thumbs">
-											<figure>
-												<img
-													class="aw-zoom"
-													src="../assets/awards/president-award-2024/certificate.jpg"
-													alt="President's Award for Undergraduate Student Excellence honorable mention certificate and ceremony program, Binghamton University, April 29, 2024"
-													loading="lazy"
-													data-caption="Honorable mention certificate and recognition ceremony program · April 29, 2024"
-												/>
-												<figcaption>Certificate &amp; program</figcaption>
-											</figure>
-										</div>
-									</div>
-								</details>
-							</div>
-						</article>
+			<section class="aw-room is-entry" id="entry" data-frame="0" data-focal="0.5">
+				<div class="aw-pin">
+					<div class="aw-txt">
+						<h1><span class="aw-heard">Awards &amp; Recognition</span><span class="aw-art" aria-hidden="true"></span></h1>
+						<p>Recognition for my research, scholarship, academic work, and research communication, along with the certificates, ceremonies, posters, and projects behind it.</p>
+						<a class="aw-go" href="#suny">Enter the hall</a>
 					</div>
 				</div>
 			</section>
-
-			<!-- ══ Research Funding & Support ══ -->
-			<section class="section section-quiet" id="funding">
-				<div class="container">
-					<p class="section-label reveal">Research Funding &amp; Support</p>
-					<h2 class="section-title reveal">Support for independent research</h2>
-					<p class="section-intro reveal">
-						Competitive undergraduate research support that made independent,
-						faculty-sponsored fieldwork and analysis possible.
-					</p>
-
-					<div class="aw-rows">
-						<article class="aw-row reveal">
-							<span class="aw-row-year">2024</span>
-							<div class="aw-row-body">
-								<h3>Harpur Edge Student Support Fellowship</h3>
-								<p class="aw-inst">Binghamton University</p>
-								<p class="aw-desc">
-									Support for independent, faculty-sponsored undergraduate
-									research.
-								</p>
-								<div class="aw-links">
-									<a href="cv.html#research">Related research <span class="arrow" aria-hidden="true">→</span></a>
-									<a
-										href="https://orb.binghamton.edu/undergrad_honors_theses/40/"
-										target="_blank"
-										rel="noopener"
-										>Honors thesis <span class="arrow" aria-hidden="true">→</span></a
-									>
-								</div>
-							</div>
-							<span class="aw-row-cat">Research Funding</span>
-						</article>
-
-						<article class="aw-row reveal">
-							<span class="aw-row-year">2023</span>
-							<div class="aw-row-body">
-								<h3>Undergraduate Research Award</h3>
-								<p class="aw-inst">Binghamton University</p>
-								<p class="aw-desc">
-									Awarded in support of undergraduate research in geography and
-									geospatial analysis.
-								</p>
-								<div class="aw-links">
-									<a href="cv.html#research">Related research <span class="arrow" aria-hidden="true">→</span></a>
-								</div>
-							</div>
-							<span class="aw-row-cat">Research Funding</span>
-						</article>
+			<section class="aw-room" id="suny" data-frame="100" data-focal="0.6125">
+				<span class="aw-alias" id="featured"></span>
+				<div class="aw-pin">
+					<div class="aw-txt">
+						<h2>Chancellor’s Award for Student Excellence</h2>
+						<p>State University of New York, 2024</p>
+						<p>“In recognition of outstanding academic achievement and contributions to the university community.”</p>
+						<button type="button" class="aw-go" data-open="suny">Inspect the medal</button>
 					</div>
 				</div>
 			</section>
-
-			<!-- ══ Academic & University Honors ══ -->
-			<section class="section" id="honors">
-				<div class="container">
-					<p class="section-label reveal">Academic &amp; University Honors</p>
-					<h2 class="section-title reveal">
-						Recognition not tied to a single project
-					</h2>
-					<p class="section-intro reveal">
-						Honors that closed out the undergraduate degree at Binghamton
-						University in May 2024.
-					</p>
-
-					<div class="aw-honors">
-						<div class="aw-rows">
-							<article class="aw-row reveal">
-								<span class="aw-row-year">2024</span>
-								<div class="aw-row-body">
-									<h3>Phi Beta Kappa</h3>
-									<p class="aw-inst">Inducted 2024 · Binghamton University</p>
-									<p class="aw-desc">
-										Elected to the academic honor society. This is an academic
-										honor rather than a conventional award.
-									</p>
-								</div>
-								<span class="aw-row-cat">Academic Honor</span>
-							</article>
-
-							<article class="aw-row reveal">
-								<span class="aw-row-year">2024</span>
-								<div class="aw-row-body">
-									<h3>Highest Departmental Honors in Geography</h3>
-									<p class="aw-inst">Binghamton University</p>
-									<p class="aw-desc">
-										Awarded on the undergraduate honors thesis in geography.
-									</p>
-									<div class="aw-links">
-										<a
-											href="https://orb.binghamton.edu/undergrad_honors_theses/40/"
-											target="_blank"
-											rel="noopener"
-											>Undergraduate honors research
-											<span class="arrow" aria-hidden="true">→</span></a
-										>
-									</div>
-								</div>
-								<span class="aw-row-cat">Departmental Honor</span>
-							</article>
-
-							<article class="aw-row reveal">
-								<span class="aw-row-year">2024</span>
-								<div class="aw-row-body">
-									<h3>Distinguished Senior Recognition Award in Geography</h3>
-									<p class="aw-inst">
-										Binghamton University Foundation · Presented April 2024
-									</p>
-									<p class="aw-desc">
-										Departmental senior recognition in geography, awarded through
-										the Binghamton University Foundation.
-									</p>
-									<details class="aw-details">
-										<summary><span>Supporting materials</span></summary>
-										<div class="aw-details-body">
-											<div class="aw-thumbs">
-												<figure>
-													<img
-														class="aw-zoom"
-														src="../assets/awards/geography-senior-2024/certificate.jpg"
-														alt="Binghamton University Foundation certificate recognizing Zhanchao Yang as recipient of the Distinguished Senior Recognition Award in Geography, presented April 2024"
-														loading="lazy"
-														data-caption="Distinguished Senior Recognition Award in Geography certificate · Binghamton University Foundation, April 2024"
-													/>
-													<figcaption>Certificate</figcaption>
-												</figure>
-											</div>
-										</div>
-									</details>
-								</div>
-								<span class="aw-row-cat">Departmental Honor</span>
-							</article>
-
-							<article class="aw-row is-secondary reveal">
-								<span class="aw-row-year">2022</span>
-								<div class="aw-row-body">
-									<h3>Gamma Theta Upsilon</h3>
-									<p class="aw-inst">
-										International Geographical Honor Society · Inducted 2022
-									</p>
-								</div>
-								<span class="aw-row-cat">Honor Society</span>
-							</article>
-
-							<article class="aw-row is-secondary reveal">
-								<span class="aw-row-year">2024</span>
-								<div class="aw-row-body">
-									<h3>Summa Cum Laude</h3>
-									<p class="aw-inst">
-										Binghamton University · B.A. in Geography, May 2024
-									</p>
-								</div>
-								<span class="aw-row-cat">Degree Honor</span>
-							</article>
-						</div>
-
-						<div class="aw-side-stack reveal reveal-d1">
-							<figure class="aw-side-figure">
-								<img
-									class="aw-zoom"
-									src="../assets/awards/honors-2024/gamma-theta-upsilon.jpg"
-									alt="Gamma Theta Upsilon induction ceremony at Binghamton University, with inductees wearing the honor society's stoles"
-									loading="lazy"
-									data-caption="Gamma Theta Upsilon induction · International Geographical Honor Society, Binghamton University"
-								/>
-								<figcaption>
-									Gamma Theta Upsilon induction · International Geographical
-									Honor Society
-								</figcaption>
-							</figure>
-							<figure class="aw-side-figure">
-								<img
-									class="aw-zoom"
-									src="../assets/awards/honors-2024/commencement-cords.jpg"
-									alt="Commencement honor cords, stole, and Chancellor's Award medal laid out for the Binghamton University Class of 2024 ceremony"
-									loading="lazy"
-									data-caption="Commencement regalia and honor cords · Binghamton University, Class of 2024"
-								/>
-								<figcaption>
-									Commencement regalia · Binghamton University, Class of 2024
-								</figcaption>
-							</figure>
-						</div>
-					</div>
-
-					<div class="aw-refs reveal">
-						<p class="aw-refs-label">Also university honors, featured above</p>
-						<a class="aw-ref" href="#featured"
-							>Chancellor&rsquo;s Award for Student Excellence · 2024
-							<span aria-hidden="true">↑</span></a
-						>
-						<a class="aw-ref" href="#featured"
-							>President&rsquo;s Award, Honorable Mention · 2024
-							<span aria-hidden="true">↑</span></a
-						>
+			<section class="aw-room" id="harris" data-frame="136" data-focal="0.735">
+				<div class="aw-pin">
+					<div class="aw-txt">
+						<h2>C. Britton Harris Award</h2>
+						<p>Department of City &amp; Regional Planning, Weitzman School of Design, University of Pennsylvania, 2026</p>
+						<p>Awarded for excellent work in transportation planning at the University of Pennsylvania.</p>
+						<button type="button" class="aw-go" data-open="harris">Inspect the announcement</button>
 					</div>
 				</div>
 			</section>
-
-			<!-- ══ Research & Professional Recognition ══ -->
-			<section class="section section-quiet" id="professional">
-				<div class="container">
-					<p class="section-label reveal">Research &amp; Professional Recognition</p>
-					<h2 class="section-title reveal">
-						Recognition inside the discipline
-					</h2>
-					<p class="section-intro reveal">
-						Awards tied to disciplinary work in planning and geography.
-					</p>
-
-					<div class="aw-rows">
-						<article class="aw-row reveal">
-							<span class="aw-row-year">2023</span>
-							<div class="aw-row-body">
-								<h3>Paul F. Gorman &rsquo;73 Memorial Scholarship</h3>
-								<p class="aw-inst">
-									Binghamton University Foundation · Presented September 2023
-								</p>
-								<p class="aw-desc">
-									Awarded annually to a full-time Harpur College undergraduate
-									student with a declared major in geography. Established in 1999
-									in honor of Paul F. Gorman &rsquo;73.
-								</p>
-								<details class="aw-details">
-									<summary><span>Supporting materials</span></summary>
-									<div class="aw-details-body">
-										<div class="aw-thumbs">
-											<figure>
-												<img
-													class="aw-zoom"
-													src="../assets/awards/gorman-2023/certificate.jpg"
-													alt="Binghamton University Foundation certificate recognizing Zhanchao Yang as recipient of the Paul F. Gorman '73 Memorial Scholarship, presented September 2023"
-													loading="lazy"
-													data-caption="Paul F. Gorman &rsquo;73 Memorial Scholarship certificate · Binghamton University Foundation, September 2023"
-												/>
-												<figcaption>Certificate</figcaption>
-											</figure>
-										</div>
-										<p>
-											Selection criteria and award terms as stated in the
-											Binghamton University Foundation award letter, September
-											2023.
-										</p>
-									</div>
-								</details>
-							</div>
-							<span class="aw-row-cat">Scholarship</span>
-						</article>
-					</div>
-
-					<div class="aw-refs reveal">
-						<p class="aw-refs-label">Also disciplinary recognition, elsewhere on this page</p>
-						<a class="aw-ref" href="#featured"
-							>C. Britton Harris Award · 2026 <span aria-hidden="true">↑</span></a
-						>
-						<a class="aw-ref" href="#funding"
-							>Harpur Edge Student Support Fellowship · 2024
-							<span aria-hidden="true">↑</span></a
-						>
-						<a class="aw-ref" href="#communication"
-							>GIS Day poster recognition · 2022–2023
-							<span aria-hidden="true">↓</span></a
-						>
+			<section class="aw-room" id="president" data-frame="172" data-focal="0.745">
+				<div class="aw-pin">
+					<div class="aw-txt">
+						<h2>President’s Award for Undergraduate Student Excellence</h2>
+						<p>Honorable Mention, Binghamton University, 2024</p>
+						<p>University recognition for academic achievement and engagement during undergraduate study.</p>
+						<button type="button" class="aw-go" data-open="president" data-k="1">Inspect the certificate</button>
 					</div>
 				</div>
 			</section>
-
-			<!-- ══ Research Communication & Presentation ══ -->
-			<section class="section section-exhibit" id="communication">
-				<div class="container">
-					<p class="section-label reveal">Research Communication &amp; Presentation</p>
-					<h2 class="section-title reveal">
-						The posters and talks that carried the work
-					</h2>
-					<p class="section-intro reveal">
-						This section covers student poster competitions and conference
-						presentations, along with the projects behind them.
-					</p>
-
-					<!-- 2024 -->
-					<article class="aw-exhibit reveal">
-						<div class="aw-exhibit-head">
-							<span class="aw-exhibit-year">2024</span>
-							<div>
-								<h3>Outstanding Undergraduate Conference Presentation Award</h3>
-								<p class="aw-inst">Recognition for undergraduate research presentation</p>
-							</div>
-						</div>
-						<div class="aw-exhibit-grid">
-							<figure class="aw-exhibit-main">
-								<img
-									class="aw-zoom"
-									src="../assets/awards/conference-2024/aag-honolulu.jpg"
-									alt="Zhanchao Yang presenting Accessibility or Environmental Conservation? at the AAG Annual Meeting in Honolulu, April 2024"
-									loading="lazy"
-									data-caption="Presenting &lsquo;Accessibility or Environmental Conservation?&rsquo; · AAG Annual Meeting, Honolulu, April 2024"
-								/>
-								<figcaption>
-									Related presentation: <em>Accessibility or Environmental
-									Conservation?</em> · AAG Annual Meeting, Honolulu, April 2024
-								</figcaption>
-							</figure>
-							<div class="aw-exhibit-side">
-								<p class="aw-side-label">The undergraduate research behind it</p>
-								<p class="aw-side-work">
-									Evaluating the relationship between environmental protection
-									and hiking-trail accessibility using LiDAR and remote sensing.
-								</p>
-								<div class="aw-links">
-									<a href="cv.html#presentations"
-										>Conference presentations <span class="arrow" aria-hidden="true">→</span></a
-									>
-									<a
-										href="https://orb.binghamton.edu/undergrad_honors_theses/40/"
-										target="_blank"
-										rel="noopener"
-										>Honors thesis <span class="arrow" aria-hidden="true">→</span></a
-									>
-								</div>
-							</div>
-						</div>
-					</article>
-
-					<!-- 2023 -->
-					<article class="aw-exhibit reveal">
-						<div class="aw-exhibit-head">
-							<span class="aw-exhibit-year">2023</span>
-							<div>
-								<h3>GIS Day, First Place in the Student Poster Competition</h3>
-								<p class="aw-inst">
-									Department of Geography &amp; GIS Core Facility · Eighth Annual
-									GIS Day, Binghamton University · November 17, 2023
-								</p>
-							</div>
-						</div>
-						<div class="aw-exhibit-grid">
-							<figure class="aw-exhibit-main">
-								<img
-									class="aw-zoom"
-									src="../assets/awards/gis-day-2023/poster.jpg"
-									alt="Zhanchao Yang presenting the poster Accessibility or Environmental Conservation? at Binghamton University GIS Day 2023"
-									loading="lazy"
-									data-caption="Presenting the winning poster at Binghamton University GIS Day · November 2023"
-								/>
-								<figcaption>
-									Presenting the poster at Binghamton University GIS Day, 2023
-								</figcaption>
-							</figure>
-							<div class="aw-exhibit-side">
-								<div class="aw-ribbons">
-									<span class="aw-ribbon">First Place · Undergraduate</span>
-								</div>
-								<p class="aw-side-label">Recognized work</p>
-								<p class="aw-side-work">
-									Accessibility or Environmental Conservation? Evaluating the
-									Relationship Between Environmental Protection and Hiking Trails
-									Accessibility via LiDAR &amp; Remote Sensing
-								</p>
-								<figure class="aw-exhibit-thumb">
-									<img
-										class="aw-zoom"
-										src="../assets/awards/gis-day-2023/certificate.jpg"
-										alt="First Place undergraduate certificate, Student Poster Competition, Eighth Annual GIS Day, Binghamton University, November 17, 2023"
-										loading="lazy"
-										data-caption="First Place, Student Poster Competition · Eighth Annual GIS Day, Binghamton University, November 17, 2023"
-									/>
-									<figcaption>Certificate · 2023</figcaption>
-								</figure>
-								<div class="aw-links">
-									<a href="cv.html#publications"
-										>Scholarly output <span class="arrow" aria-hidden="true">→</span></a
-									>
-								</div>
-							</div>
-						</div>
-					</article>
-
-					<!-- 2022 -->
-					<article class="aw-exhibit reveal">
-						<div class="aw-exhibit-head">
-							<span class="aw-exhibit-year">2022</span>
-							<div>
-								<h3>GIS Day, First Place and People&rsquo;s Choice</h3>
-								<p class="aw-inst">
-									Department of Geography &amp; GIS Core Facility · Seventh
-									Annual GIS Day, Binghamton University · November 18, 2022
-								</p>
-							</div>
-						</div>
-						<div class="aw-exhibit-grid">
-							<figure class="aw-exhibit-main">
-								<img
-									class="aw-zoom"
-									src="../assets/awards/gis-day-2022/poster.jpg"
-									alt="Zhanchao Yang and project team presenting the invasive species poster at Binghamton University GIS Day 2022"
-									loading="lazy"
-									data-caption="Presenting &lsquo;Tracking the Spread of Invasive Species in the Binghamton University Natural Preserve&rsquo; · GIS Day, November 2022"
-								/>
-								<figcaption>
-									Presenting the invasive-species project at GIS Day, 2022
-								</figcaption>
-							</figure>
-							<div class="aw-exhibit-side">
-								<div class="aw-ribbons">
-									<span class="aw-ribbon">First Place · Undergraduate</span>
-									<span class="aw-ribbon is-alt">People&rsquo;s Choice</span>
-								</div>
-								<p class="aw-side-label">Recognized work</p>
-								<p class="aw-side-work">
-									Tracking the Spread of Invasive Species in the Binghamton
-									University Natural Preserve
-								</p>
-								<p class="aw-side-note">
-									With S. O&rsquo;Day, P. McCann &amp; I. Lu. The project received two
-									recognitions at the same competition.
-								</p>
-								<figure class="aw-exhibit-thumb">
-									<img
-										class="aw-zoom"
-										src="../assets/awards/gis-day-2022/certificates.jpg"
-										alt="People's Choice Award and First Place undergraduate certificates from the Seventh Annual GIS Day student poster competition, Binghamton University, November 18, 2022"
-										loading="lazy"
-										data-caption="People&rsquo;s Choice and First Place certificates · Seventh Annual GIS Day, Binghamton University, November 18, 2022"
-									/>
-									<figcaption>Certificates · 2022</figcaption>
-								</figure>
-								<div class="aw-links">
-									<a href="cv.html#publications"
-										>Scholarly output <span class="arrow" aria-hidden="true">→</span></a
-									>
-								</div>
-							</div>
-						</div>
-					</article>
-
+			<section class="aw-room is-day" id="talk" data-frame="202" data-focal="0.79" data-tone="day">
+				<span class="aw-alias" id="communication"></span>
+				<div class="aw-pin">
+					<div class="aw-txt">
+						<h2>Outstanding Undergraduate Conference Presentation Award</h2>
+						<p>Research communication, 2024</p>
+						<p>Related presentation: <em>Accessibility or Environmental Conservation?</em> AAG Annual Meeting, Honolulu.</p>
+						<button type="button" class="aw-go" data-open="talk">Read about the talk</button>
+					</div>
 				</div>
 			</section>
-
-			<!-- ══ Timeline ══ -->
-			<section class="section" id="timeline">
-				<div class="container">
-					<p class="section-label reveal">Recognition Timeline</p>
-					<h2 class="section-title reveal">The record, in order</h2>
-					<p class="section-intro reveal">
-						A compact chronology for quick scanning. The sections above carry
-						the context.
-					</p>
-
-					<ol class="aw-timeline">
-						<li class="reveal">
-							<p class="aw-tl-year">2026</p>
-							<ul>
-								<li>
-									<span class="aw-tl-name">C. Britton Harris Award</span>
-									<span class="aw-tl-inst">University of Pennsylvania</span>
-								</li>
-							</ul>
-						</li>
-						<li class="reveal">
-							<p class="aw-tl-year">2024</p>
-							<ul>
-								<li>
-									<span class="aw-tl-name">Chancellor&rsquo;s Award for Student Excellence</span>
-									<span class="aw-tl-inst">State University of New York</span>
-								</li>
-								<li>
-									<span class="aw-tl-name">President&rsquo;s Award for Undergraduate Student Excellence, Honorable Mention</span>
-									<span class="aw-tl-inst">Binghamton University</span>
-								</li>
-								<li>
-									<span class="aw-tl-name">Outstanding Undergraduate Conference Presentation Award</span>
-									<span class="aw-tl-inst">Research communication</span>
-								</li>
-								<li>
-									<span class="aw-tl-name">Harpur Edge Student Support Fellowship</span>
-									<span class="aw-tl-inst">Binghamton University</span>
-								</li>
-								<li>
-									<span class="aw-tl-name">Phi Beta Kappa</span>
-									<span class="aw-tl-inst">Inducted 2024</span>
-								</li>
-								<li>
-									<span class="aw-tl-name">Highest Departmental Honors in Geography</span>
-									<span class="aw-tl-inst">Binghamton University</span>
-								</li>
-								<li>
-									<span class="aw-tl-name">Distinguished Senior Recognition Award in Geography</span>
-									<span class="aw-tl-inst">Binghamton University Foundation</span>
-								</li>
-								<li>
-									<span class="aw-tl-name">Summa Cum Laude</span>
-									<span class="aw-tl-inst">Binghamton University</span>
-								</li>
-							</ul>
-						</li>
-						<li class="reveal">
-							<p class="aw-tl-year">2023</p>
-							<ul>
-								<li>
-									<span class="aw-tl-name">Undergraduate Research Award</span>
-									<span class="aw-tl-inst">Binghamton University</span>
-								</li>
-								<li>
-									<span class="aw-tl-name">Paul F. Gorman &rsquo;73 Memorial Scholarship</span>
-									<span class="aw-tl-inst">Binghamton University Foundation</span>
-								</li>
-								<li>
-									<span class="aw-tl-name">GIS Day, First Place in the Student Poster Competition</span>
-									<span class="aw-tl-inst">Binghamton University</span>
-								</li>
-							</ul>
-						</li>
-						<li class="reveal">
-							<p class="aw-tl-year">2022</p>
-							<ul>
-								<li>
-									<span class="aw-tl-name">GIS Day, First Place in the Student Poster Competition</span>
-									<span class="aw-tl-inst">Binghamton University</span>
-								</li>
-								<li>
-									<span class="aw-tl-name">GIS Day, People&rsquo;s Choice Award</span>
-									<span class="aw-tl-inst">Binghamton University</span>
-								</li>
-								<li>
-									<span class="aw-tl-name">Gamma Theta Upsilon, Inducted</span>
-									<span class="aw-tl-inst">International Geographical Honor Society</span>
-								</li>
-							</ul>
-						</li>
-					</ol>
-
-					<div class="aw-closing reveal">
-						<p>
-							The CV has my full academic record, including publications, research,
-							teaching, and service.
-						</p>
-						<div class="aw-hero-actions">
-							<a class="btn-primary" href="cv.html">
-								View CV <span class="arrow" aria-hidden="true">→</span>
-							</a>
-							<a class="btn-outline" href="research.html">Explore Research</a>
-						</div>
+			<section class="aw-room is-day" id="gis23" data-frame="230" data-focal="0.745" data-tone="day" data-way="talk">
+				<div class="aw-pin">
+					<div class="aw-txt">
+						<h2>GIS Day, First Place in the Student Poster Competition</h2>
+						<p>Eighth Annual GIS Day, Binghamton University, November 17, 2023</p>
+						<button type="button" class="aw-go" data-open="gis23">See the winning poster</button>
+					</div>
+				</div>
+			</section>
+			<section class="aw-room is-day" id="gis22" data-frame="258" data-focal="0.745" data-tone="day" data-way="talk">
+				<div class="aw-pin">
+					<div class="aw-txt">
+						<h2>GIS Day, First Place and People’s Choice</h2>
+						<p>Seventh Annual GIS Day, Binghamton University, November 18, 2022</p>
+						<p>The project received two recognitions at the same competition.</p>
+						<button type="button" class="aw-go" data-open="gis22">See both certificates</button>
+					</div>
+				</div>
+			</section>
+			<section class="aw-room is-day" id="honors" data-frame="286" data-focal="0.73" data-tone="day">
+				<span class="aw-alias" id="professional"></span>
+				<div class="aw-pin">
+					<div class="aw-txt">
+						<h2>Academic and university honors</h2>
+						<ul class="aw-sup">
+							<li><button type="button" data-open="summa">Summa Cum Laude, 2024</button></li>
+							<li><button type="button" data-open="gtu">Gamma Theta Upsilon, 2022</button></li>
+							<li><button type="button" data-open="senior">Distinguished Senior Recognition Award in Geography, 2024</button></li>
+							<li><button type="button" data-open="gorman">Paul F. Gorman ’73 Memorial Scholarship, 2023</button></li>
+						</ul>
+					</div>
+				</div>
+			</section>
+			<section class="aw-room is-day is-end" id="support" data-frame="314" data-focal="0.5" data-tone="day">
+				<span class="aw-alias" id="funding"></span>
+				<div class="aw-pin">
+					<div class="aw-txt">
+						<h2>Scholarship and support</h2>
+						<ul class="aw-sup">
+							<li><button type="button" data-open="pbk">Phi Beta Kappa, 2024</button></li>
+							<li><button type="button" data-open="dept">Highest Departmental Honors in Geography, 2024</button></li>
+							<li><button type="button" data-open="harpur">Harpur Edge Student Support Fellowship, 2024</button></li>
+							<li><button type="button" data-open="ura">Undergraduate Research Award, 2023</button></li>
+						</ul>
 					</div>
 				</div>
 			</section>
 		</main>
 
-		<!-- ══ Lightbox ══ -->
-		<div class="aw-lightbox" id="aw-lightbox" hidden>
-			<button class="aw-lightbox-close" id="aw-lightbox-close" aria-label="Close image">
-				<span></span><span></span>
-			</button>
-			<figure>
-				<img id="aw-lightbox-img" src="" alt="" />
-				<figcaption id="aw-lightbox-caption"></figcaption>
-			</figure>
-		</div>
+		<nav class="aw-way" aria-label="Rooms">
+			<a href="#suny">SUNY Chancellor</a>
+			<a href="#harris">Britton Harris</a>
+			<a href="#president">Binghamton President</a>
+			<a href="#talk">Posters and talks</a>
+			<a href="#honors">Honors</a>
+			<a href="#support">Support</a>
+			<a href="#record">Full record</a>
+		</nav>
+
+		<!-- ══ The full record: every award in text, opened as an object by js/awards.js ══ -->
+		<section class="aw-record" id="record">
+			<span class="aw-alias" id="timeline"></span>
+			<div class="aw-gut">
+				<h2>The full record</h2>
+				<ol class="aw-years">
+					<li>
+						<h3>2026</h3>
+						<ul>
+							<li>
+								<details class="aw-entry" id="award-harris">
+									<summary><span>C. Britton Harris Award</span> <small>University of Pennsylvania</small></summary>
+									<div class="aw-body">
+										<p>Department of City &amp; Regional Planning, Weitzman School of Design, 2026</p>
+										<p class="aw-kind">Transportation Planning, Academic Recognition</p>
+										<p>Awarded for excellent work in transportation planning at the University of Pennsylvania.</p>
+										<h4>Related research</h4>
+										<p>Telework intensity and daily trip-making, a manuscript under review at <em>Transportation Research Part A</em>.</p>
+										<p>Transit service cuts and road congestion in Philadelphia, a working paper.</p>
+										<h4>Supporting materials</h4>
+										<p>Departmental award announcement, Weitzman School of Design, 2026. Certificate and ceremony photographs will be added as they become available.</p>
+										<p class="aw-links"><a href="https://www.design.upenn.edu/for-students/awards-2026" target="_blank" rel="noopener">Official announcement</a> <a href="research.html">Research</a> <a href="cv.html#awards">CV</a></p>
+										<ul class="aw-objects">
+											<li><a href="../assets/awards/exhibition/harris.jpg" data-alt="Weitzman School of Design announcement graphic naming Zhanchao Yang as the C. Britton Harris Award recipient for excellent work in transportation planning">Department of City &amp; Regional Planning award announcement, Weitzman School of Design, 2026</a></li>
+										</ul>
+										<p class="aw-reserved">Certificate to be added when available</p>
+									</div>
+								</details>
+							</li>
+						</ul>
+					</li>
+					<li>
+						<h3>2024</h3>
+						<ul>
+							<li>
+								<details class="aw-entry" id="award-suny">
+									<summary><span>Chancellor’s Award for Student Excellence</span> <small>State University of New York</small></summary>
+									<div class="aw-body">
+										<p>State University of New York, 2024</p>
+										<p class="aw-kind">University Honor, Academic Achievement</p>
+										<blockquote>In recognition of outstanding academic achievement and contributions to the university community.<cite>Award certificate, April 11, 2024</cite></blockquote>
+										<p>Presented to students nominated by their campus across the State University of New York system.</p>
+										<p class="aw-links"><a href="cv.html#awards">CV</a></p>
+										<ul class="aw-objects">
+											<li><a href="../assets/awards/exhibition/medal.webp" data-alt="SUNY Chancellor’s Award for Student Excellence medal" data-bare>Chancellor’s Award for Student Excellence medal, 2024</a></li>
+											<li><a href="../assets/awards/exhibition/suny-cert.jpg" data-alt="SUNY Chancellor’s Award for Student Excellence certificate presented to Zhanchao Yang, Binghamton University, April 11, 2024">Certificate, April 11, 2024</a></li>
+											<li><a href="../assets/awards/suny-chancellor-2024/ceremony.jpg" data-alt="Zhanchao Yang receiving the SUNY Chancellor’s Award for Student Excellence at the 2024 ceremony">Award ceremony, State University of New York, April 2024</a></li>
+										</ul>
+									</div>
+								</details>
+							</li>
+							<li>
+								<details class="aw-entry" id="award-president">
+									<summary><span>President’s Award for Undergraduate Student Excellence, Honorable Mention</span> <small>Binghamton University</small></summary>
+									<div class="aw-body">
+										<p>Binghamton University, 2024</p>
+										<p class="aw-kind">University Honor, Honorable Mention</p>
+										<p>University recognition for academic achievement and engagement during undergraduate study. Presented as a senior honorable mention at the Undergraduate Student Excellence recognition ceremony.</p>
+										<p class="aw-links"><a href="cv.html#awards">CV</a></p>
+										<ul class="aw-objects">
+											<li><a href="../assets/awards/president-award-2024/ceremony.jpg" data-alt="Zhanchao Yang receiving the President’s Award for Undergraduate Student Excellence at Binghamton University, April 2024">Recognition ceremony, Binghamton University, April 29, 2024</a></li>
+											<li><a href="../assets/awards/exhibition/pres-cert.jpg" data-alt="President’s Award for Undergraduate Student Excellence honorable mention certificate, Binghamton University, April 29, 2024">Honorable mention certificate, April 29, 2024</a></li>
+											<li><a href="../assets/awards/president-award-2024/certificate.jpg" data-alt="President’s Award for Undergraduate Student Excellence honorable mention certificate and ceremony program, Binghamton University, April 29, 2024">Certificate and recognition ceremony program, April 29, 2024</a></li>
+										</ul>
+									</div>
+								</details>
+							</li>
+							<li>
+								<details class="aw-entry" id="award-talk">
+									<summary><span>Outstanding Undergraduate Conference Presentation Award</span> <small>Research communication</small></summary>
+									<div class="aw-body">
+										<p>Recognition for undergraduate research presentation, 2024</p>
+										<p class="aw-kind">Research Communication</p>
+										<p>The undergraduate research behind it: evaluating the relationship between environmental protection and hiking-trail accessibility using LiDAR and remote sensing.</p>
+										<p>Related presentation: <em>Accessibility or Environmental Conservation?</em> AAG Annual Meeting, Honolulu, April 2024.</p>
+										<p class="aw-links"><a href="cv.html#presentations">Conference presentations</a> <a href="https://orb.binghamton.edu/undergrad_honors_theses/40/" target="_blank" rel="noopener">Honors thesis</a></p>
+										<ul class="aw-objects">
+											<li><a href="../assets/awards/conference-2024/aag-honolulu.jpg" data-alt="Zhanchao Yang presenting Accessibility or Environmental Conservation? at the AAG Annual Meeting in Honolulu, April 2024">Presenting “Accessibility or Environmental Conservation?”, AAG Annual Meeting, Honolulu, April 2024</a></li>
+										</ul>
+									</div>
+								</details>
+							</li>
+							<li>
+								<details class="aw-entry" id="award-harpur">
+									<summary><span>Harpur Edge Student Support Fellowship</span> <small>Binghamton University</small></summary>
+									<div class="aw-body">
+										<p>Binghamton University, 2024</p>
+										<p class="aw-kind">Research Funding</p>
+										<p>Support for independent, faculty-sponsored undergraduate research.</p>
+										<p>Competitive undergraduate research support that made independent, faculty-sponsored fieldwork and analysis possible.</p>
+										<p class="aw-links"><a href="cv.html#research">Related research</a> <a href="https://orb.binghamton.edu/undergrad_honors_theses/40/" target="_blank" rel="noopener">Honors thesis</a></p>
+									</div>
+								</details>
+							</li>
+							<li>
+								<details class="aw-entry" id="award-pbk">
+									<summary><span>Phi Beta Kappa</span> <small>Inducted 2024</small></summary>
+									<div class="aw-body">
+										<p>Inducted 2024, Binghamton University</p>
+										<p class="aw-kind">Academic Honor</p>
+										<p>Elected to the academic honor society. This is an academic honor rather than a conventional award.</p>
+									</div>
+								</details>
+							</li>
+							<li>
+								<details class="aw-entry" id="award-dept">
+									<summary><span>Highest Departmental Honors in Geography</span> <small>Binghamton University</small></summary>
+									<div class="aw-body">
+										<p>Binghamton University, 2024</p>
+										<p class="aw-kind">Departmental Honor</p>
+										<p>Awarded on the undergraduate honors thesis in geography.</p>
+										<p class="aw-links"><a href="https://orb.binghamton.edu/undergrad_honors_theses/40/" target="_blank" rel="noopener">Undergraduate honors research</a></p>
+									</div>
+								</details>
+							</li>
+							<li>
+								<details class="aw-entry" id="award-senior">
+									<summary><span>Distinguished Senior Recognition Award in Geography</span> <small>Binghamton University Foundation</small></summary>
+									<div class="aw-body">
+										<p>Binghamton University Foundation, presented April 2024</p>
+										<p class="aw-kind">Departmental Honor</p>
+										<p>Departmental senior recognition in geography, awarded through the Binghamton University Foundation.</p>
+										<ul class="aw-objects">
+											<li><a href="../assets/awards/exhibition/geo-cert.jpg" data-alt="Binghamton University Foundation certificate recognizing Zhanchao Yang as recipient of the Distinguished Senior Recognition Award in Geography, presented April 2024">Certificate, Binghamton University Foundation, April 2024</a></li>
+										</ul>
+									</div>
+								</details>
+							</li>
+							<li>
+								<details class="aw-entry" id="award-summa">
+									<summary><span>Summa Cum Laude</span> <small>Binghamton University</small></summary>
+									<div class="aw-body">
+										<p>Binghamton University, B.A. in Geography, May 2024</p>
+										<p class="aw-kind">Degree Honor</p>
+										<ul class="aw-objects">
+											<li><a href="../assets/awards/honors-2024/commencement-cords.jpg" data-alt="Commencement honor cords, stole, and Chancellor’s Award medal laid out for the Binghamton University Class of 2024 ceremony">Commencement regalia and honor cords, Binghamton University, Class of 2024</a></li>
+										</ul>
+									</div>
+								</details>
+							</li>
+						</ul>
+					</li>
+					<li>
+						<h3>2023</h3>
+						<ul>
+							<li>
+								<details class="aw-entry" id="award-ura">
+									<summary><span>Undergraduate Research Award</span> <small>Binghamton University</small></summary>
+									<div class="aw-body">
+										<p>Binghamton University, 2023</p>
+										<p class="aw-kind">Research Funding</p>
+										<p>Awarded in support of undergraduate research in geography and geospatial analysis.</p>
+										<p>Competitive undergraduate research support that made independent, faculty-sponsored fieldwork and analysis possible.</p>
+										<p class="aw-links"><a href="cv.html#research">Related research</a></p>
+									</div>
+								</details>
+							</li>
+							<li>
+								<details class="aw-entry" id="award-gorman">
+									<summary><span>Paul F. Gorman ’73 Memorial Scholarship</span> <small>Binghamton University Foundation</small></summary>
+									<div class="aw-body">
+										<p>Binghamton University Foundation, presented September 2023</p>
+										<p class="aw-kind">Scholarship</p>
+										<p>Awarded annually to a full-time Harpur College undergraduate student with a declared major in geography. Established in 1999 in honor of Paul F. Gorman ’73.</p>
+										<p>Selection criteria and award terms as stated in the Binghamton University Foundation award letter, September 2023.</p>
+										<ul class="aw-objects">
+											<li><a href="../assets/awards/exhibition/gorman-cert.jpg" data-alt="Binghamton University Foundation certificate recognizing Zhanchao Yang as recipient of the Paul F. Gorman ’73 Memorial Scholarship, presented September 2023">Certificate, Binghamton University Foundation, September 2023</a></li>
+										</ul>
+									</div>
+								</details>
+							</li>
+							<li>
+								<details class="aw-entry" id="award-gis23">
+									<summary><span>GIS Day, First Place in the Student Poster Competition</span> <small>Binghamton University</small></summary>
+									<div class="aw-body">
+										<p>Department of Geography &amp; GIS Core Facility, Eighth Annual GIS Day, Binghamton University, November 17, 2023</p>
+										<p class="aw-kind">First Place, Undergraduate</p>
+										<p>Recognized work: <em>Accessibility or Environmental Conservation? Evaluating the Relationship Between Environmental Protection and Hiking Trails Accessibility via LiDAR &amp; Remote Sensing.</em></p>
+										<p class="aw-links"><a href="cv.html#publications">Scholarly output</a></p>
+										<ul class="aw-objects">
+											<li><a href="../assets/awards/gis-day-2023/poster.jpg" data-alt="Zhanchao Yang presenting the poster Accessibility or Environmental Conservation? at Binghamton University GIS Day 2023">Presenting the winning poster at Binghamton University GIS Day, November 2023</a></li>
+											<li><a href="../assets/awards/gis-day-2023/certificate.jpg" data-alt="First Place undergraduate certificate, Student Poster Competition, Eighth Annual GIS Day, Binghamton University, November 17, 2023">First Place certificate, November 17, 2023</a></li>
+										</ul>
+									</div>
+								</details>
+							</li>
+						</ul>
+					</li>
+					<li>
+						<h3>2022</h3>
+						<ul>
+							<li>
+								<details class="aw-entry" id="award-gis22">
+									<summary><span>GIS Day, First Place and People’s Choice</span> <small>Binghamton University</small></summary>
+									<div class="aw-body">
+										<p>Department of Geography &amp; GIS Core Facility, Seventh Annual GIS Day, Binghamton University, November 18, 2022</p>
+										<p class="aw-kind">First Place, Undergraduate, and People’s Choice</p>
+										<p>Recognized work: <em>Tracking the Spread of Invasive Species in the Binghamton University Natural Preserve.</em></p>
+										<p>With S. O’Day, P. McCann &amp; I. Lu. The project received two recognitions at the same competition.</p>
+										<p class="aw-links"><a href="cv.html#publications">Scholarly output</a></p>
+										<ul class="aw-objects">
+											<li><a href="../assets/awards/gis-day-2022/poster.jpg" data-alt="Zhanchao Yang and project team presenting the invasive species poster at Binghamton University GIS Day 2022">Presenting the invasive-species project at GIS Day, November 2022</a></li>
+											<li><a href="../assets/awards/exhibition/gis22-first.jpg" data-alt="First Place undergraduate certificate from the Seventh Annual GIS Day student poster competition, November 18, 2022">First Place certificate, November 18, 2022</a></li>
+											<li><a href="../assets/awards/exhibition/gis22-choice.jpg" data-alt="People’s Choice Award certificate from the Seventh Annual GIS Day student poster competition, November 18, 2022">People’s Choice certificate, November 18, 2022</a></li>
+										</ul>
+									</div>
+								</details>
+							</li>
+							<li>
+								<details class="aw-entry" id="award-gtu">
+									<summary><span>Gamma Theta Upsilon</span> <small>International Geographical Honor Society</small></summary>
+									<div class="aw-body">
+										<p>International Geographical Honor Society, inducted 2022</p>
+										<p class="aw-kind">Honor Society</p>
+										<ul class="aw-objects">
+											<li><a href="../assets/awards/honors-2024/gamma-theta-upsilon.jpg" data-alt="Gamma Theta Upsilon induction ceremony at Binghamton University, with inductees wearing the honor society’s stoles">Gamma Theta Upsilon induction, Binghamton University</a></li>
+										</ul>
+									</div>
+								</details>
+							</li>
+						</ul>
+					</li>
+				</ol>
+				<p class="aw-after">
+					The CV has my full academic record, including publications, research, teaching, and
+					service.
+					<a href="cv.html">View CV</a>
+					<a href="research.html">Explore research</a>
+				</p>
+			</div>
+		</section>
+
+		<!-- ══ Object view ══ -->
+		<dialog class="aw-obj" id="aw-obj" aria-labelledby="aw-obj-name">
+			<button type="button" class="aw-obj-close">Close</button>
+			<div class="aw-obj-view">
+				<figure>
+					<div class="aw-lens-wrap">
+						<img alt="" />
+						<i class="aw-lens" aria-hidden="true"></i>
+					</div>
+					<figcaption></figcaption>
+				</figure>
+				<div class="aw-thumbs"></div>
+			</div>
+			<div class="aw-obj-text">
+				<h2 id="aw-obj-name"></h2>
+				<div class="aw-obj-body"></div>
+			</div>
+		</dialog>
 
 		<!-- ══ Footer ══ -->
 		<footer class="site-footer">
