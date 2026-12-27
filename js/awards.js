@@ -1,4 +1,4 @@
-/* Awards page: a scroll-driven walk through a rendered museum, and an object
+/* Awards page: a stop-by-stop walk through a rendered museum, and an object
    view with a loupe. All award text lives in pages/awards.html, so without this
    script the page is still complete. Nav toggle and footer year: home.js. */
 
@@ -111,7 +111,9 @@
 		});
 	});
 
-	/* ── The walk ───────────────────────────────────────────── */
+	/* ── The walk ───────────────────────────────────────────────
+	   One gesture moves one stop. Between stops a rendered path plays once,
+	   one sharp frame at a time; it never rests halfway. */
 	const stage = document.getElementById('aw-stage');
 	const canvas = stage.querySelector('canvas');
 	const cx = canvas.getContext('2d');
@@ -121,65 +123,156 @@
 	const hots = document.querySelectorAll('.aw-hots');
 	const way = document.querySelectorAll('.aw-way a');
 	const record = document.getElementById('record');
-	const COUNT = stops[stops.length - 1] + 1;
+	const last = rooms.length - 1;
 	const frames = [];
 	const stills = {};
 	const small = () => window.innerWidth <= 820;
 	const light = Boolean(navigator.connection && navigator.connection.saveData);
-	let W = 0, H = 0, cur = 0, goal = 0, key = '', raf = 0, then = 0, seen = -1, fade = 0, flight = 0;
+	const plain = () => calm.matches || light;
+	let W = 0, H = 0, at = 0, cur = 0, raf = 0, then = 0, sharp = 0, move = null;
 	let mx = 0, my = 0, px = 0, py = 0;
 
 	const name = (n) => String(n).padStart(3, '0') + '.webp';
 	const ready = (im) => im && im.complete && im.naturalWidth > 0;
+	const tick = () => { if (!raf) raf = window.requestAnimationFrame(step); };
 
+	/* ── Loading: the next move first ───────────────────────── */
+	const queue = [];
+	let active = 0;
 	function load(i) {
-		if (frames[i]) return frames[i];
-		const im = new Image();
-		im.src = base + 'frames/' + name(i);
-		im.addEventListener('load', () => { if (Math.abs(i - cur) < 5) redraw(); });
-		frames[i] = im;
-		return im;
+		if (!frames[i]) {
+			frames[i] = new Image();
+			frames[i].src = base + 'frames/' + name(i);
+			if (stops.includes(i)) frames[i].addEventListener('load', tick);
+		}
+		return frames[i];
 	}
-	/* the closest loaded frame at or before f (dir -1), or at or after it (dir 1) */
-	function loaded(f, dir) {
-		for (let i = dir < 0 ? Math.floor(f) : Math.ceil(f); i >= 0 && i < COUNT; i += dir) if (ready(frames[i])) return i;
-		return -1;
+	function pump() {
+		while (active < 6 && queue.length) {
+			const i = queue.shift();
+			if (frames[i]) continue;
+			const im = load(i);
+			const done = () => { active--; pump(); };
+			active++;
+			im.addEventListener('load', done, { once: true });
+			im.addEventListener('error', done, { once: true });
+		}
+	}
+	function fetchLeg(i, first) {
+		if (plain() || i < 0 || i >= last) return;
+		const list = [];
+		[8, 4, 2, 1].forEach((n) => {
+			for (let f = stops[i]; f <= stops[i + 1]; f += n) if (!frames[f] && !list.includes(f)) list.push(f);
+		});
+		if (first) queue.unshift(...list);
+		else queue.push(...list);
+		pump();
 	}
 	function still(f) {
 		if (!stills[f]) {
 			stills[f] = new Image();
 			stills[f].src = base + 'stills/' + name(f);
-			stills[f].addEventListener('load', redraw);
+			stills[f].addEventListener('load', tick);
 		}
-		return ready(stills[f]) ? stills[f] : null;
+		return stills[f];
+	}
+	/* share of a leg that has arrived */
+	function share(a, b) {
+		const lo = Math.min(a, b);
+		const hi = Math.max(a, b);
+		let n = 0;
+		for (let f = lo; f <= hi; f++) if (ready(frames[f])) n++;
+		return n / (hi - lo + 1);
+	}
+	function nearest(f) {
+		for (let d = 0; d <= stops[last]; d++) {
+			if (ready(frames[f - d])) return frames[f - d];
+			if (ready(frames[f + d])) return frames[f + d];
+		}
+		return null;
 	}
 
-	/* A pinned room holds its frame; the gap between two rooms is travel. */
-	function aim() {
-		const y = window.scrollY;
-		const vh = window.innerHeight;
-		let f = stops[stops.length - 1];
-		let room = rooms.length - 1;
-		for (let i = 0; i < rooms.length; i++) {
-			const end = rooms[i].offsetTop + rooms[i].offsetHeight - vh;
-			if (y <= end + 1) { f = stops[i]; room = i; break; }
-			if (i === rooms.length - 1) break;
-			const next = rooms[i + 1].offsetTop;
-			if (y < next - 1) {
-				const u = (y - end) / (next - end);
-				room = u < .5 ? i : i + 1;
-				f = calm.matches || light ? stops[room] : stops[i] + (stops[i + 1] - stops[i]) * u;
-				break;
-			}
+	/* ── Drawing ────────────────────────────────────────────── */
+	/* object-fit: cover around a focal point, shared by canvas and hotspots */
+	function place(f) {
+		let i = 0;
+		while (i < last - 1 && f > stops[i + 1]) i++;
+		const u = Math.max(0, Math.min(1, (f - stops[i]) / (stops[i + 1] - stops[i])));
+		const e = u * u * (3 - 2 * u);
+		const s = Math.max(W / 16, H / 9) * 1.02;
+		const w = 16 * s;
+		const h = 9 * s;
+		const mix = (of) => of(focal[i]) + (of(focal[i + 1]) - of(focal[i])) * e;
+		/* phones center the work; wider screens trim the vista, never the frames hung at the right */
+		const x = small() ? Math.max(W - w, Math.min(0, W / 2 - mix((v) => v) * w)) : (W - w) * mix((v) => (v > .7 ? .94 : .5));
+		return [x + px * W * .006, (H - h) / 2 + py * H * .006, w, h];
+	}
+	function paint(im, f, alpha) {
+		if (!im) return;
+		const k = canvas.width / W;
+		cx.setTransform(k, 0, 0, k, 0, 0);
+		cx.globalAlpha = alpha;
+		cx.imageSmoothingQuality = 'high';
+		cx.drawImage(im, ...place(f));
+	}
+	function draw() {
+		if (move && move.fade) {
+			paint(nearest(move.from), move.from, 1);
+			paint(ready(stills[move.to]) ? stills[move.to] : nearest(move.to), move.to, move.u);
+			return;
 		}
-		goal = f;
-		if (calm.matches || light) cur = goal;
-		rooms.forEach((r, i) => r.classList.toggle('is-still', Math.abs(f - stops[i]) < 3));
-		const here = rooms[room];
-		hots.forEach((h) => h.classList.toggle('on', Number(h.dataset.room) === room && here.classList.contains('is-still')));
-		const top = record.getBoundingClientRect().top;
-		root.classList.toggle('is-past', top < vh * .9);
-		root.classList.toggle('at-record', top < 60);
+		const f = Math.round(cur);
+		paint(nearest(f), f, 1);
+		if (sharp > 0) paint(stills[f], f, sharp);
+		if (!move) {
+			const [x, y, w, h] = place(f);
+			[['--ix', x], ['--iy', y], ['--iw', w], ['--ih', h]].forEach(([p, v]) => stage.style.setProperty(p, v + 'px'));
+		}
+	}
+	function step(now) {
+		raf = 0;
+		const dt = Math.min(50, now - then || 16);
+		then = now;
+		const a = mx - px;
+		const b = my - py;
+		const ease = 1 - Math.exp(-dt / 260);
+		px += a * ease;
+		py += b * ease;
+		if (move) {
+			const m = move;
+			/* the first step waits a moment if the path is still arriving, then dissolves instead */
+			if (!m.t0) {
+				if (!m.fade && share(m.from, m.to) < .5) {
+					if (now - m.asked < 1400) { tick(); return; }
+					m.fade = true;
+					m.time = 420;
+				}
+				m.t0 = now;
+			}
+			const u = Math.min(1, (now - m.t0) / m.time);
+			const e = u < .5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u);
+			m.u = m.fade ? e : .5 * e + .5 * u;
+			if (!m.fade) {
+				cur = m.from + (m.to - m.from) * m.u;
+				const dir = Math.sign(m.to - m.from);
+				for (let i = 1; i < 7; i++) {
+					const next = frames[Math.round(cur) + i * dir];
+					if (ready(next)) next.decode().catch(() => {});
+				}
+			}
+			if (u >= .5) dress(m.room);
+			if (u >= 1) { cur = m.to; move = null; arrive(); }
+		} else {
+			sharp = ready(still(stops[at])) ? Math.min(1, sharp + dt / 180) : 0;
+		}
+		draw();
+		if (move || (sharp > 0 && sharp < 1) || Math.abs(a) + Math.abs(b) > .004) tick();
+		else then = 0;
+	}
+
+	/* ── Moving from stop to stop ───────────────────────────── */
+	function dress(i) {
+		const here = rooms[i];
 		root.dataset.tone = here.dataset.tone || '';
 		root.dataset.room = here.id;
 		way.forEach((a) => {
@@ -188,174 +281,147 @@
 			if (on) a.setAttribute('aria-current', 'true');
 			else a.removeAttribute('aria-current');
 		});
+	}
+	function arrive() {
+		root.classList.remove('is-moving');
+		rooms.forEach((r, i) => r.classList.toggle('is-still', i === at));
+		hots.forEach((h) => h.classList.toggle('on', Number(h.dataset.room) === at));
+		dress(at);
+		fetchLeg(at - 1, true);
+		fetchLeg(at, true);
+		if (at < last && !light) still(stops[at + 1]);
+		tick();
+	}
+	function travel(i) {
+		if (i === at) return;
+		const leg = Math.abs(i - at) === 1 && !move && !plain();
+		const from = Math.round(cur);
+		const to = stops[i];
+		const door = leg && Math.min(i, at) === 0;
+		const time = door ? (i ? 2300 : 1500) : Math.max(750, Math.abs(to - from) * 25);
+		if (leg) fetchLeg(Math.min(i, at), true);
+		at = i;
+		sharp = 0;
+		move = { from, to, room: i, fade: !leg, time: leg ? time : 420, asked: window.performance.now(), t0: 0, u: 0 };
+		still(to);
+		load(to);
+		root.classList.add('is-moving');
+		rooms.forEach((r) => r.classList.remove('is-still'));
+		hots.forEach((h) => h.classList.remove('on'));
+		tick();
+	}
+	/* go to a stop; one past the last stop is the full record */
+	let quiet = 0;
+	function go(i) {
+		if (i < 0) return;
+		if (i > last) {
+			quiet = window.performance.now() + 700;
+			window.scrollTo({ top: record.offsetTop, behavior: plain() ? 'auto' : 'smooth' });
+			return;
+		}
+		const back = window.scrollY > rooms[last].offsetTop + 2 && i === last && at === last;
+		if (back) quiet = window.performance.now() + 700;
+		window.scrollTo({ top: rooms[i].offsetTop, behavior: back && !plain() ? 'smooth' : 'auto' });
+		travel(i);
+	}
+	/* the scroll bar, anchors, and assistive tools scroll the page directly */
+	let settle = 0;
+	function follow() {
+		const y = window.scrollY;
+		const top = record.getBoundingClientRect().top;
+		root.classList.toggle('is-past', top < window.innerHeight * .9);
+		root.classList.toggle('at-record', top < 60);
+		let i = 0;
+		rooms.forEach((r, n) => { if (Math.abs(r.offsetTop - y) < Math.abs(rooms[i].offsetTop - y)) i = n; });
+		travel(i);
+		window.clearTimeout(settle);
+		settle = window.setTimeout(() => {
+			const s = window.scrollY;
+			const end = record.offsetTop;
+			if (plain() || touch || dialog.open || s >= end - 2) return;
+			if (s <= rooms[last].offsetTop) window.scrollTo(0, rooms[at].offsetTop);
+			else go((s - rooms[last].offsetTop) / (end - rooms[last].offsetTop) > .5 ? last + 1 : last);
+		}, 180);
+	}
+
+	/* ── Gestures ───────────────────────────────────────────── */
+	const busy = () => Boolean(move) || window.performance.now() < quiet;
+	/* does the walk, not the page, own a gesture in this direction? */
+	const owns = (dir) => {
+		const y = window.scrollY;
+		return !plain() && !dialog.open && (y < record.offsetTop - 2 || (dir < 0 && y <= record.offsetTop + 2));
+	};
+	const next = (dir) => go(window.scrollY >= record.offsetTop - 2 ? last : at + dir);
+
+	/* a trackpad keeps sending after the fingers lift; that tail must not count as a new gesture */
+	let wheelAt = 0, wheelSize = 0;
+	window.addEventListener('wheel', (e) => {
+		if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return;
+		const dir = Math.sign(e.deltaY);
+		if (!owns(dir)) { wheelAt = e.timeStamp; wheelSize = Math.abs(e.deltaY); return; }
+		e.preventDefault();
+		const size = Math.abs(e.deltaY) * (e.deltaMode ? 30 : 1);
+		const fresh = e.timeStamp - wheelAt > 140 || size > wheelSize * 1.5 + 6 || (size >= 80 && size === wheelSize);
+		wheelAt = e.timeStamp;
+		wheelSize = size;
+		if (fresh && size >= 3 && !busy()) next(dir);
+	}, { passive: false });
+
+	let touch = null;
+	window.addEventListener('touchstart', (e) => {
+		touch = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, dy: 0, mine: false } : null;
+	}, { passive: true });
+	window.addEventListener('touchmove', (e) => {
+		if (!touch || e.touches.length > 1) return;
+		touch.dy = touch.y - e.touches[0].clientY;
+		if (!touch.mine && Math.abs(touch.dy) < Math.abs(touch.x - e.touches[0].clientX)) return;
+		if (!e.cancelable || !touch.dy || !owns(Math.sign(touch.dy))) return;
+		e.preventDefault();
+		touch.mine = true;
+		/* answer while the finger is still moving */
+		if (Math.abs(touch.dy) > 34 && !touch.done && !busy()) { touch.done = true; next(Math.sign(touch.dy)); }
+	}, { passive: false });
+	['touchend', 'touchcancel'].forEach((t) => window.addEventListener(t, () => { touch = null; }, { passive: true }));
+
+	window.addEventListener('keydown', (e) => {
+		if (e.metaKey || e.ctrlKey || e.altKey) return;
+		const onControl = e.target.closest && e.target.closest('a, button, summary, input');
+		const dir = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[e.key] || (e.key === ' ' && !onControl ? (e.shiftKey ? -1 : 1) : 0);
+		if (!dir || !owns(dir)) return;
+		e.preventDefault();
+		if (!busy()) next(dir);
+	});
+	/* tabbing into a stop walks there */
+	document.addEventListener('focusin', (e) => {
+		const i = rooms.indexOf(e.target.closest('.aw-room'));
+		if (i >= 0 && i !== at) go(i);
+	});
+	document.addEventListener('click', (e) => {
+		const link = e.target.closest('.aw-way a, .is-entry a');
+		const i = link ? rooms.indexOf(document.querySelector(link.hash)) : -1;
+		if (i < 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+		e.preventDefault();
+		go(i);
+		window.history.replaceState(null, '', link.hash);
+		rooms[i].tabIndex = -1;
+		rooms[i].focus({ preventScroll: true });
+	});
+
+	function size() {
+		const w = stage.offsetWidth;
+		const h = stage.offsetHeight;
+		if (w === W && h === H) return;
+		W = w;
+		H = h;
+		const k = Math.min(window.devicePixelRatio || 1, 2);
+		canvas.width = Math.round(W * k);
+		canvas.height = Math.round(H * k);
+		if (window.scrollY < record.offsetTop - 2) window.scrollTo(0, rooms[at].offsetTop);
 		tick();
 	}
 
-	/* object-fit: cover around a focal point, shared by canvas and hotspots */
-	function place() {
-		let i = 0;
-		while (i < stops.length - 2 && cur > stops[i + 1]) i++;
-		const u = Math.max(0, Math.min(1, (cur - stops[i]) / (stops[i + 1] - stops[i])));
-		const e = u * u * (3 - 2 * u);
-		const s = Math.max(W / 16, H / 9) * 1.02;
-		const w = 16 * s;
-		const h = 9 * s;
-		const mix = (at) => at(focal[i]) + (at(focal[i + 1]) - at(focal[i])) * e;
-		/* phones center the work; wider screens trim the vista, never the frames hung at the right */
-		const x = small() ? Math.max(W - w, Math.min(0, W / 2 - mix((v) => v) * w)) : (W - w) * mix((v) => (v > .7 ? .94 : .5));
-		return [x + px * W * .006, (H - h) / 2 + py * H * .006, w, h];
-	}
-	function paint(im, alpha) {
-		const [x, y, w, h] = place();
-		const k = canvas.width / W;
-		cx.setTransform(k, 0, 0, k, 0, 0);
-		cx.globalAlpha = alpha;
-		cx.imageSmoothingQuality = 'high';
-		cx.drawImage(im, x, y, w, h);
-	}
-	function draw() {
-		/* two neighbouring frames dissolve into each other, so motion has no steps */
-		const a = loaded(cur, -1);
-		const b = loaded(cur, 1);
-		if (a < 0 && b < 0) return;
-		const near = a < 0 ? b : b < 0 || cur - a <= b - cur ? a : b;
-		if (a >= 0 && b > a && b - a <= 8) {
-			paint(frames[a], 1);
-			paint(frames[b], (cur - a) / (b - a));
-		} else paint(frames[near], 1);
-		const f = Math.round(cur);
-		const im = stops.includes(f) ? still(f) : null;
-		if (im && fade > 0) paint(im, fade * Math.max(0, 1 - Math.abs(cur - f) / .6));
-		const [x, y, w, h] = place();
-		[['--ix', x], ['--iy', y], ['--iw', w], ['--ih', h]].forEach(([p, v]) => stage.style.setProperty(p, v + 'px'));
-		/* decode what comes next before it is needed */
-		if (f !== seen) {
-			const dir = f < seen ? -1 : 1;
-			seen = f;
-			for (let i = 1; i < 6; i++) {
-				const next = frames[f + i * dir];
-				if (ready(next)) next.decode().catch(() => {});
-			}
-		}
-	}
-	function redraw() { key = ''; tick(); }
-	function tick() { if (!raf) raf = window.requestAnimationFrame(step); }
-	function step(now) {
-		raf = 0;
-		const dt = Math.min(50, now - then || 16);
-		then = now;
-		const d = goal - cur;
-		const jump = calm.matches || light;
-		cur += Math.abs(d) < .01 || jump ? d : d * (1 - Math.exp(-dt / 150));
-		const a = mx - px;
-		const b = my - py;
-		const ease = 1 - Math.exp(-dt / 260);
-		px += a * ease;
-		py += b * ease;
-		const rest = Math.abs(goal - cur) < .5 && stops.includes(Math.round(cur)) && ready(stills[Math.round(cur)]);
-		if (stops.includes(goal)) still(goal);
-		fade = rest ? Math.min(1, jump ? 1 : fade + dt / 320) : 0;
-		const k = cur.toFixed(3) + '|' + px.toFixed(3) + '|' + py.toFixed(3) + '|' + fade.toFixed(2);
-		if (k !== key) { key = k; draw(); }
-		if (cur !== goal || (rest && fade < 1) || Math.abs(a) + Math.abs(b) > .004) tick();
-		else then = 0;
-	}
-
-	/* ── Gliding: links move the camera instead of jumping ──── */
-	function scrollFor(f) {
-		for (let i = 0; i < stops.length - 1; i++) {
-			const end = rooms[i].offsetTop + rooms[i].offsetHeight - window.innerHeight;
-			if (f <= stops[i]) return rooms[i].offsetTop;
-			if (f < stops[i + 1]) return end + (rooms[i + 1].offsetTop - end) * (f - stops[i]) / (stops[i + 1] - stops[i]);
-		}
-		return rooms[rooms.length - 1].offsetTop;
-	}
-	function land(room) {
-		window.scrollTo(0, room.offsetTop);
-		window.history.replaceState(null, '', '#' + room.id);
-		room.tabIndex = -1;
-		room.focus({ preventScroll: true });
-	}
-	function glide(room) {
-		const from = goal;
-		const to = Number(room.dataset.frame);
-		const time = Math.max(1100, Math.min(6800, Math.abs(to - from) * 56));
-		const id = ++flight;
-		const path = [];
-		for (let i = from; i <= Math.min(to, from + 130); i += 4) path.push(load(Math.round(i / 4) * 4));
-		const t0 = window.performance.now();
-		let start = 0;
-		root.classList.add('is-gliding');
-		const move = (now) => {
-			if (id !== flight) return;
-			/* hold the first step briefly if the path is still arriving */
-			if (!start && now - t0 < 2500 && !path.every(ready)) { window.requestAnimationFrame(move); return; }
-			if (!start) start = now;
-			const u = Math.min(1, (now - start) / time);
-			const e = u < .5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u);
-			window.scrollTo(0, scrollFor(from + (to - from) * (.45 * e + .55 * u)));
-			if (u < 1) window.requestAnimationFrame(move);
-			else { root.classList.remove('is-gliding'); land(room); }
-		};
-		window.requestAnimationFrame(move);
-	}
-	const stop = () => { flight++; root.classList.remove('is-gliding'); };
-	['wheel', 'touchstart', 'keydown'].forEach((t) => window.addEventListener(t, stop, { passive: true }));
-	document.addEventListener('click', (e) => {
-		const link = e.target.closest('.aw-way a, .is-entry a');
-		const room = link && document.querySelector(link.hash);
-		if (!room || !rooms.includes(room) || e.metaKey || e.ctrlKey || e.shiftKey) return;
-		e.preventDefault();
-		if (calm.matches || light || record.getBoundingClientRect().top < window.innerHeight * .5) land(room);
-		else glide(room);
-	});
-	function size() {
-		const r = stage.getBoundingClientRect();
-		const k = Math.min(window.devicePixelRatio || 1, 2);
-		if (stage.offsetWidth === W && stage.offsetHeight === H && canvas.width) { aim(); return; }
-		W = stage.offsetWidth || r.width;
-		H = stage.offsetHeight || r.height;
-		canvas.width = Math.round(W * k);
-		canvas.height = Math.round(H * k);
-		redraw();
-		aim();
-	}
-
-	/* The stops first, then the path from coarse to fine. Phones take every second frame. */
-	function fetchPath() {
-		const queue = [];
-		const skip = small() ? 2 : 1;
-		const add = (n, end) => { for (let i = 0; i < end; i += n) if (i % skip === 0 && !queue.includes(i)) queue.push(i); };
-		/* the approach and the doors first, since that is where every visit begins */
-		add(4, stops[1] + 1);
-		add(8, COUNT);
-		add(2, stops[1] + 1);
-		[4, 2, 1].forEach((n) => add(n, COUNT));
-		const pump = () => {
-			const i = queue.shift();
-			if (i === undefined) return;
-			const im = load(i);
-			if (im.complete) { pump(); return; }
-			im.addEventListener('load', pump, { once: true });
-			im.addEventListener('error', pump, { once: true });
-		};
-		for (let i = 0; i < 6; i++) pump();
-	}
-
-	const first = load(stops[0]);
-	const rest = () => {
-		stops.forEach(load);
-		if (!calm.matches && !light) fetchPath();
-	};
-	if (first.complete) rest();
-	else {
-		first.addEventListener('load', rest, { once: true });
-		first.addEventListener('error', rest, { once: true });
-	}
-
-	window.addEventListener('scroll', aim, { passive: true });
+	window.addEventListener('scroll', follow, { passive: true });
 	window.addEventListener('resize', size);
-	calm.addEventListener('change', () => { if (!calm.matches) fetchPath(); aim(); });
 	if (window.matchMedia('(hover: hover)').matches) {
 		window.addEventListener('pointermove', (e) => {
 			if (calm.matches) return;
@@ -364,7 +430,14 @@
 			tick();
 		}, { passive: true });
 	}
+
 	size();
-	cur = goal;
-	redraw();
+	follow();
+	move = null;
+	cur = stops[at];
+	load(cur);
+	arrive();
+	stops.forEach(load);
+	/* phones fetch one move ahead; larger screens fill in the rest of the path */
+	if (!small()) rooms.forEach((r, i) => fetchLeg(i, false));
 })();
