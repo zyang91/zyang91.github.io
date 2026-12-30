@@ -143,7 +143,7 @@
 								<path class="rn-edge e4" d="M 910 310 L 560 530" />
 								<path class="rn-edge e5" d="M 210 310 L 190 468" />
 								<path class="rn-edge e6" d="M 910 310 L 930 468" />
-								<path class="rn-edge e7" d="M 560 530 L 560 410" />
+								<path class="rn-edge e7" d="M 210 310 L 440 310" />
 							</g>
 
 							<!-- themes -->
@@ -216,12 +216,12 @@
 								<text class="rn-node-label" x="752" y="450"
 									text-anchor="start">EV CHARGING</text>
 							</a>
-							<a class="rn-node" href="#arenas"
-								data-themes="infrastructure outcomes"
-								data-methods="causal spatial">
-								<circle cx="560" cy="410" r="7.5" fill="#a51c30" />
-								<text class="rn-node-label" x="578" y="414"
-									text-anchor="start">ARENAS &amp; EVENTS</text>
+							<a class="rn-node" href="#campus-parking"
+								data-themes="policy infrastructure"
+								data-methods="archival">
+								<circle cx="440" cy="310" r="7.5" fill="#a51c30" />
+								<text class="rn-node-label" x="458" y="314"
+									text-anchor="start">CAMPUS PARKING</text>
 							</a>
 						</svg>
 					</div>
@@ -241,7 +241,8 @@
 							<p>
 								<a href="#telework">Telework</a> ·
 								<a href="#transit-cuts">Transit Cuts</a> ·
-								<a href="#traffic-safety">Traffic Safety</a>
+								<a href="#traffic-safety">Traffic Safety</a> ·
+								<a href="#campus-parking">Campus Parking</a>
 							</p>
 						</li>
 						<li style="--rn-c: #8099b5">
@@ -256,8 +257,7 @@
 							<span class="rn-list-theme">Urban Outcomes</span>
 							<p>
 								<a href="#transit-cuts">Transit Cuts</a> ·
-								<a href="#ev-charging">EV Charging</a> ·
-								<a href="#arenas">Arenas &amp; Events</a>
+								<a href="#ev-charging">EV Charging</a>
 							</p>
 						</li>
 					</ul>
@@ -548,6 +548,98 @@
 									</div>
 								</div>
 							</article>
+
+							<!-- Campus parking history -->
+							<article class="rh-project reveal" id="campus-parking"
+								data-themes="policy infrastructure"
+								data-methods="archival">
+								<div class="rh-fig" aria-hidden="true">
+									<svg viewBox="0 0 300 170">
+										<!-- provision: a lot of marked stalls -->
+										<rect x="18" y="20" width="126" height="76" rx="3"
+											fill="#e9dcc7" opacity="0.55" />
+										<path d="M 18 24 V 46 M 36 24 V 46 M 54 24 V 46 M 72 24 V 46 M 90 24 V 46 M 108 24 V 46 M 126 24 V 46 M 144 24 V 46 M 18 70 V 92 M 36 70 V 92 M 54 70 V 92 M 72 70 V 92 M 90 70 V 92 M 108 70 V 92 M 126 70 V 92 M 144 70 V 92"
+											fill="none" stroke="#0b2345" stroke-opacity="0.35"
+											stroke-width="1.2" />
+										<g fill="#456a96" opacity="0.8">
+											<rect x="22" y="27" width="10" height="17" rx="2.5" />
+											<rect x="40" y="27" width="10" height="17" rx="2.5" />
+											<rect x="58" y="27" width="10" height="17" rx="2.5" />
+											<rect x="94" y="27" width="10" height="17" rx="2.5" />
+											<rect x="112" y="27" width="10" height="17" rx="2.5" />
+											<rect x="22" y="72" width="10" height="17" rx="2.5" />
+											<rect x="58" y="72" width="10" height="17" rx="2.5" />
+											<rect x="76" y="72" width="10" height="17" rx="2.5" />
+											<rect x="112" y="72" width="10" height="17" rx="2.5" />
+										</g>
+										<!-- demand management: one trip, several ways to make it -->
+										<g fill="none" stroke-width="2.4" stroke-linecap="round">
+											<path class="fig-anim" d="M 150 58 C 186 58 208 28 250 28" stroke="#d76a54" />
+											<path class="fig-anim" d="M 150 58 C 190 58 212 58 250 58" stroke="#a51c30" />
+											<path class="fig-anim" d="M 150 58 C 186 58 208 88 250 88" stroke="#8099b5" />
+										</g>
+										<circle cx="150" cy="58" r="5" fill="#ffffff"
+											stroke="#a51c30" stroke-width="2" />
+										<g fill="#ffffff" stroke-width="2">
+											<circle cx="254" cy="28" r="4.2" stroke="#d76a54" />
+											<circle cx="254" cy="58" r="4.2" stroke="#a51c30" />
+											<circle cx="254" cy="88" r="4.2" stroke="#8099b5" />
+										</g>
+										<g font-family="Inter, sans-serif" font-size="8"
+											fill="#0b2345" fill-opacity="0.55" letter-spacing="1.2"
+											text-anchor="middle">
+											<text x="81" y="112">PROVISION</text>
+											<text x="222" y="112">DEMAND MANAGEMENT</text>
+										</g>
+										<!-- study period, drawn to scale -->
+										<line x1="24" y1="136" x2="276" y2="136" stroke="#0b2345"
+											stroke-opacity="0.4" stroke-width="1.1" />
+										<g fill="#0b2345">
+											<circle cx="24" cy="136" r="3" /><circle cx="276" cy="136" r="3" />
+										</g>
+										<circle cx="66.5" cy="136" r="4" fill="#ffffff"
+											stroke="#a51c30" stroke-width="2" />
+										<g font-family="Inter, sans-serif" font-size="8" letter-spacing="0.8">
+											<text x="14" y="155" fill="#0b2345" opacity="0.55">1948</text>
+											<text x="57" y="155" fill="#a51c30">1961 OFF-STREET PLAN</text>
+											<text x="286" y="155" fill="#0b2345" opacity="0.55"
+												text-anchor="end">2025</text>
+										</g>
+									</svg>
+								</div>
+								<div class="rh-body">
+									<p class="rh-status">Ongoing Research</p>
+									<h4>From Parking Provision to Demand Management</h4>
+									<p class="rh-subtitle">
+										The Evolution of Parking Policy at the University of
+										Pennsylvania, 1948–2025
+									</p>
+									<p class="rh-q">
+										How did Penn move from supplying parking to managing the
+										demand for it, and what shaped that shift?
+									</p>
+									<div class="rh-taglines">
+										<div class="rh-tagline">
+											<span>Themes</span>
+											<div class="rh-tags">
+												<span>Parking Policy</span><span>Planning History</span><span>Institutional Governance</span>
+											</div>
+										</div>
+										<div class="rh-tagline">
+											<span>Methods</span>
+											<div class="rh-tags methods">
+												<span>Archival Research</span><span>Institutional Analysis</span>
+											</div>
+										</div>
+									</div>
+									<div class="rh-foot">
+										<p class="rh-related">
+											Related: <a href="#ev-charging">EV Charging</a>
+										</p>
+										<span class="rh-pending">Project page in preparation</span>
+									</div>
+								</div>
+							</article>
 						</div>
 					</div>
 
@@ -805,85 +897,7 @@
 									</div>
 									<div class="rh-foot">
 										<p class="rh-related">
-											Related: <a href="#arenas">Arenas &amp; Events</a>
-										</p>
-										<span class="rh-pending">Project page in preparation</span>
-									</div>
-								</div>
-							</article>
-
-							<!-- Arenas -->
-							<article class="rh-project reveal" id="arenas"
-								data-themes="infrastructure outcomes"
-								data-methods="causal spatial">
-								<div class="rh-fig" aria-hidden="true">
-									<svg viewBox="0 0 300 170">
-										<rect x="12" y="8" width="276" height="130"
-											fill="url(#rhGrid)" opacity="0.08" />
-										<!-- travel-demand rings -->
-										<g fill="none" stroke="#d76a54" stroke-opacity="0.3">
-											<circle cx="150" cy="72" r="30" stroke-width="1.4" />
-											<circle cx="150" cy="72" r="48" stroke-width="1.4" />
-											<circle cx="150" cy="72" r="66" stroke-width="1.4" />
-										</g>
-										<!-- inbound flows on event night -->
-										<g fill="none" stroke="#a51c30" stroke-width="2.2"
-											stroke-linecap="round">
-											<path class="fig-anim" d="M 26 32 C 70 46 104 56 128 66" />
-											<path class="fig-anim" d="M 274 30 C 232 46 196 56 172 66" />
-											<path class="fig-anim" d="M 40 128 C 82 112 112 92 134 80" />
-											<path class="fig-anim" d="M 258 130 C 216 114 188 94 166 80" />
-										</g>
-										<!-- the venue -->
-										<g>
-											<ellipse cx="150" cy="72" rx="20" ry="13" fill="#456a96" />
-											<ellipse cx="150" cy="72" rx="10" ry="6" fill="#ffffff"
-												opacity="0.75" />
-										</g>
-										<!-- surrounding activity -->
-										<g fill="#0b2345" opacity="0.4">
-											<circle cx="112" cy="44" r="2" /><circle cx="190" cy="46" r="2" />
-											<circle cx="102" cy="100" r="2" /><circle cx="198" cy="102" r="2" />
-											<circle cx="128" cy="112" r="2" /><circle cx="176" cy="110" r="2" />
-											<circle cx="86" cy="70" r="2" /><circle cx="214" cy="72" r="2" />
-										</g>
-										<text x="150" y="126" text-anchor="middle"
-											font-family="Inter, sans-serif" font-size="8"
-											fill="#0b2345" opacity="0.55" letter-spacing="1.2">EVENT VENUE</text>
-										<g font-family="Inter, sans-serif" font-size="8" letter-spacing="1">
-											<line x1="14" y1="152" x2="30" y2="152" stroke="#a51c30"
-												stroke-width="2.2" />
-											<text x="36" y="155" fill="#a51c30">TRAVEL DEMAND</text>
-											<circle cx="176" cy="152" r="2.6" fill="#0b2345" opacity="0.45" />
-											<text x="186" y="155" fill="#0b2345" opacity="0.55">LOCAL ACTIVITY</text>
-										</g>
-									</svg>
-								</div>
-								<div class="rh-body">
-									<p class="rh-status">Ongoing · Developing Research</p>
-									<h4>Arenas, Events &amp; Urban Activity</h4>
-									<p class="rh-q">
-										How do major events reshape travel demand, commercial
-										activity, and the relationship between venues and surrounding
-										communities?
-									</p>
-									<div class="rh-taglines">
-										<div class="rh-tagline">
-											<span>Themes</span>
-											<div class="rh-tags">
-												<span>Major Events</span><span>Travel Demand</span><span>Urban Economics</span><span>Community</span>
-											</div>
-										</div>
-										<div class="rh-tagline">
-											<span>Methods</span>
-											<div class="rh-tags methods">
-												<span>Causal Inference</span><span>Spatial Analysis</span>
-											</div>
-										</div>
-									</div>
-									<div class="rh-foot">
-										<p class="rh-related">
-											Related: <a href="#ev-charging">EV Charging</a>
+											Related: <a href="#campus-parking">Campus Parking</a>
 										</p>
 										<span class="rh-pending">Project page in preparation</span>
 									</div>
@@ -1004,6 +1018,9 @@
 						<button class="rh-method" type="button" data-filter="qualitative"
 							data-filter-kind="method" aria-pressed="false"
 							style="--rh-accent: #b7c9b7">Community-Engaged Research</button>
+						<button class="rh-method" type="button" data-filter="archival"
+							data-filter-kind="method" aria-pressed="false"
+							style="--rh-accent: #a08457">Archival Research</button>
 					</div>
 					<p class="rh-method-note reveal">
 						Selecting a method highlights the matching projects in
