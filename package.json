@@ -2,6 +2,7 @@
   "name": "zyang91-github-io",
   "version": "1.0.0",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "description": "Personal website of Zhanchao Yang",
   "scripts": {
     "css-lint": "stylelint \"css/**/*.css\"",

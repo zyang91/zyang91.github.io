@@ -71,4 +71,9 @@ The generators in `.claude/` only need re-running when a map changes. Run them f
 
 ## License
 
-[Apache License 2.0](LICENSE)
+This repository uses a [custom license](LICENSE) with two parts, effective December 29, 2026:
+
+- **Code** (HTML markup, CSS, JavaScript, and scripts): open source under the MIT License. You may reuse it if you keep the copyright and license notice.
+- **Content** (text, images, PDFs, and everything in `assets/`): [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). You may share it unmodified, with credit, for noncommercial purposes.
+
+Third-party material stays under its owners' terms.
